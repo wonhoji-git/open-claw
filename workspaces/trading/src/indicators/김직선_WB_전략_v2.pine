@@ -1,0 +1,200 @@
+// 김직선 WB 전략 v2 (탑다운 분석 적용)
+// TradingView Pine Script v5
+
+//@version=5
+indicator("김직선 WB 전략 v2", overlay=true, max_labels_count=100)
+
+// ===== 설정 =====
+// 볼린저 밴드
+bb1_length = input.int(20, "BB1 기간", group="볼린저 밴드")
+bb1_mult = input.float(2.0, "BB1 표준편차", group="볼린저 밴드")
+bb2_length = input.int(4, "BB2 기간", group="볼린저 밴드")
+bb2_mult = input.float(4.0, "BB2 표준편차", group="볼린저 밴드")
+
+// 이동평균선
+ema_short = input.int(5, "단기 EMA", group="이동평균선")
+ema_mid = input.int(20, "중기 EMA", group="이동평균선")
+ema_long = input.int(60, "장기 EMA", group="이동평균선")
+
+// 추세 필터
+use_trend_filter = input.bool(true, "추세 필터 사용", group="추세")
+trend_period = input.int(60, "추세 판단 기간", group="추세")
+
+// 손익비
+rr_ratio = input.float(5.0, "손익비", group="리스크", minval=1.0)
+
+// 지지/저항
+sr_lookback = input.int(20, "지지/저항 탐색", group="지지/저항")
+sr_tolerance = input.float(0.3, "허용 오차 %", group="지지/저항")
+
+// ===== 볼린저 밴드 계산 =====
+bb1_basis = ta.sma(close, bb1_length)
+bb1_dev = bb1_mult * ta.stdev(close, bb1_length)
+bb1_upper = bb1_basis + bb1_dev
+bb1_lower = bb1_basis - bb1_dev
+
+bb2_basis = ta.sma(open, bb2_length)
+bb2_dev = bb2_mult * ta.stdev(open, bb2_length)
+bb2_upper = bb2_basis + bb2_dev
+bb2_lower = bb2_basis - bb2_dev
+
+// ===== 이동평균선 =====
+ema5 = ta.ema(close, ema_short)
+ema20 = ta.ema(close, ema_mid)
+ema60 = ta.ema(close, ema_long)
+
+// ===== 추세 판단 (탑다운) =====
+// 상위 타임프레임 대용: 장기 이동평균 기울기
+trend_slope = (ema60 - ema60[trend_period]) / trend_period
+is_uptrend = trend_slope > 0 and close > ema60
+is_downtrend = trend_slope < 0 and close < ema60
+
+// 추세 필터 적용
+trend_ok_long = not use_trend_filter or is_uptrend or (close > ema20 and ema20 > ema60)
+trend_ok_short = not use_trend_filter or is_downtrend or (close < ema20 and ema20 < ema60)
+
+// ===== 캔들 패턴 =====
+body = math.abs(close - open)
+upper_wick = high - math.max(close, open)
+lower_wick = math.min(close, open) - low
+total_range = high - low
+
+// 망치형
+is_hammer = lower_wick >= body * 2 and upper_wick < body * 0.5 and total_range > 0
+
+// 역망치형
+is_inv_hammer = upper_wick >= body * 2 and lower_wick < body * 0.5 and total_range > 0
+
+// 도지형
+is_doji = body <= total_range * 0.1 and total_range > 0
+is_bullish_doji = is_doji and lower_wick > upper_wick * 1.5
+is_bearish_doji = is_doji and upper_wick > lower_wick * 1.5
+
+// ===== 지지/저항 (지키는 자리 판단) =====
+// 최근 저점/고점
+recent_low = ta.lowest(low, sr_lookback)
+recent_high = ta.highest(high, sr_lookback)
+
+// 저점/고점 터치 횟수 (신뢰도)
+var int low_touch_count = 0
+var int high_touch_count = 0
+var float tracked_low = na
+var float tracked_high = na
+
+// 새로운 저점 추적
+if low <= recent_low * (1 + sr_tolerance/100) and low < tracked_low * 0.99
+    tracked_low := low
+    low_touch_count := 1
+else if low <= tracked_low * (1 + sr_tolerance/100)
+    low_touch_count := low_touch_count + 1
+
+// 새로운 고점 추적
+if high >= recent_high * (1 - sr_tolerance/100) and high > tracked_high * 1.01
+    tracked_high := high
+    high_touch_count := 1
+else if high >= tracked_high * (1 - sr_tolerance/100)
+    high_touch_count := high_touch_count + 1
+
+// 강한 지지/저항 (3회 이상 터치)
+is_strong_support = low_touch_count >= 3
+is_strong_resistance = high_touch_count >= 3
+
+// ===== 볼린저 밴드 터치 =====
+touch_bb_lower = low <= bb1_lower or low <= bb2_lower
+touch_bb_upper = high >= bb1_upper or high >= bb2_upper
+
+// 근접 (더 느슨한 조건)
+near_bb_lower = low <= bb1_lower * 1.002 or low <= bb2_lower * 1.002
+near_bb_upper = high >= bb1_upper * 0.998 or high >= bb2_upper * 0.998
+
+// ===== 신호 생성 =====
+// 롱 신호
+long_bb = touch_bb_lower or near_bb_lower
+long_candle = is_hammer or is_bullish_doji
+long_signal = trend_ok_long and long_bb and long_candle
+
+// 숏 신호
+short_bb = touch_bb_upper or near_bb_upper
+short_candle = is_inv_hammer or is_bearish_doji
+short_signal = trend_ok_short and short_bb and short_candle
+
+// ===== 손익 계산 =====
+long_entry = close
+long_stop = ta.lowest(low, 3)
+long_risk = long_entry - long_stop
+long_target = long_entry + (long_risk * rr_ratio)
+
+short_entry = close
+short_stop = ta.highest(high, 3)
+short_risk = short_stop - short_entry
+short_target = short_entry - (short_risk * rr_ratio)
+
+// ===== 시각화 =====
+// 볼린저 밴드
+p_bb1_upper = plot(bb1_upper, "BB1 Upper", color=color.new(color.blue, 60))
+p_bb1_lower = plot(bb1_lower, "BB1 Lower", color=color.new(color.blue, 60))
+p_bb2_upper = plot(bb2_upper, "BB2 Upper", color=color.new(color.orange, 60))
+p_bb2_lower = plot(bb2_lower, "BB2 Lower", color=color.new(color.orange, 60))
+
+// 이동평균선
+plot(ema5, "EMA 5", color=color.new(color.yellow, 50), linewidth=1)
+plot(ema20, "EMA 20", color=color.new(color.white, 50), linewidth=1)
+plot(ema60, "EMA 60", color=color.new(color.purple, 50), linewidth=2)
+
+// 추세 배경
+bgcolor(is_uptrend ? color.new(color.green, 95) : is_downtrend ? color.new(color.red, 95) : na)
+
+// 신호
+plotshape(long_signal, "Long", shape.triangleup, location.belowbar, 
+          color=color.green, size=size.small, text="L")
+plotshape(short_signal, "Short", shape.triangledown, location.abovebar, 
+          color=color.red, size=size.small, text="S")
+
+// 손절/익절 레벨
+plot(long_signal ? long_stop : na, "Long SL", color=color.red, 
+     style=plot.style_circles, linewidth=2)
+plot(long_signal ? long_target : na, "Long TP", color=color.green, 
+     style=plot.style_circles, linewidth=2)
+plot(short_signal ? short_stop : na, "Short SL", color=color.red, 
+     style=plot.style_circles, linewidth=2)
+plot(short_signal ? short_target : na, "Short TP", color=color.green, 
+     style=plot.style_circles, linewidth=2)
+
+// ===== 알림 (Webhook 전송용) =====
+// 롱 알림
+alert_long = '{"action":"long","symbol":"{{ticker}}","price":{{close}},"sl":' + str.tostring(long_stop) + ',"tp":' + str.tostring(long_target) + ',"time":"{{timenow}}"}'
+alertcondition(long_signal, "Long Entry", alert_long)
+
+// 숏 알림
+alert_short = '{"action":"short","symbol":"{{ticker}}","price":{{close}},"sl":' + str.tostring(short_stop) + ',"tp":' + str.tostring(short_target) + ',"time":"{{timenow}}"}'
+alertcondition(short_signal, "Short Entry", alert_short)
+
+// ===== 정보 테이블 =====
+var table info = table.new(position.top_right, 2, 8, bgcolor=color.new(color.black, 80))
+
+if barstate.islast
+    table.cell(info, 0, 0, "김직선 WB v2", text_color=color.white, text_size=size.small)
+    table.cell(info, 1, 0, "", text_color=color.white)
+    
+    table.cell(info, 0, 1, "추세", text_color=color.gray, text_size=size.tiny)
+    trend_text = is_uptrend ? "▲ 상승" : is_downtrend ? "▼ 하락" : "━ 횡보"
+    trend_color = is_uptrend ? color.green : is_downtrend ? color.red : color.gray
+    table.cell(info, 1, 1, trend_text, text_color=trend_color, text_size=size.tiny)
+    
+    table.cell(info, 0, 2, "BB1", text_color=color.blue, text_size=size.tiny)
+    table.cell(info, 1, 2, str.tostring(bb1_length) + "/" + str.tostring(bb1_mult), text_color=color.white, text_size=size.tiny)
+    
+    table.cell(info, 0, 3, "BB2", text_color=color.orange, text_size=size.tiny)
+    table.cell(info, 1, 3, str.tostring(bb2_length) + "/" + str.tostring(bb2_mult), text_color=color.white, text_size=size.tiny)
+    
+    table.cell(info, 0, 4, "EMA", text_color=color.yellow, text_size=size.tiny)
+    table.cell(info, 1, 4, str.tostring(ema_short) + "/" + str.tostring(ema_mid) + "/" + str.tostring(ema_long), text_color=color.white, text_size=size.tiny)
+    
+    table.cell(info, 0, 5, "손익비", text_color=color.white, text_size=size.tiny)
+    table.cell(info, 1, 5, "1:" + str.tostring(rr_ratio), text_color=color.green, text_size=size.tiny)
+    
+    table.cell(info, 0, 6, "BB 하단", text_color=color.gray, text_size=size.tiny)
+    table.cell(info, 1, 6, str.tostring(math.min(bb1_lower, bb2_lower), "#.##"), text_color=color.blue, text_size=size.tiny)
+    
+    table.cell(info, 0, 7, "BB 상단", text_color=color.gray, text_size=size.tiny)
+    table.cell(info, 1, 7, str.tostring(math.max(bb1_upper, bb2_upper), "#.##"), text_color=color.orange, text_size=size.tiny)

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2: 프롬프트 엔지니어링 기초</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); }
+    h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--text); }
+    .meta { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--primary);
+    }
+    .card h3 { margin-top: 0; }
+    ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+    li { margin: 0.3rem 0; }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge.success { background: #dcfce7; color: var(--success); }
+    .highlight { background: #ede9fe; padding: 0.1rem 0.3rem; border-radius: 2px; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .compare > div { padding: 1rem; border-radius: 8px; }
+    .bad { background: #fee2e2; }
+    .good { background: #dcfce7; }
+    @media (max-width: 480px) {
+      body { padding: 1rem; }
+      .compare { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💬 Day 2: 프롬프트 엔지니어링 기초</h1>
+  <p class="meta">학습일: 2026-02-10 · 소요시간: 15분 · <span class="badge success">✅ 완료</span></p>
+
+  <h2>프롬프트란?</h2>
+  <div class="card">
+    <p>AI에게 보내는 <strong>지시문</strong>. 프롬프트 품질 = 응답 품질</p>
+    <p>같은 AI라도 프롬프트에 따라 결과가 완전히 달라짐</p>
+  </div>
+
+  <h2>좋은 프롬프트 구조 (RCIF)</h2>
+  <table>
+    <tr><th>요소</th><th>설명</th><th>예시</th></tr>
+    <tr><td><strong>R</strong>ole (역할)</td><td>AI의 페르소나 설정</td><td>"당신은 원산지 판정 전문가입니다"</td></tr>
+    <tr><td><strong>C</strong>ontext (맥락)</td><td>배경 정보 제공</td><td>"한-미 FTA 적용, HS코드 8471.30"</td></tr>
+    <tr><td><strong>I</strong>nstruction (지시)</td><td>구체적 요청</td><td>"BOM을 분석해서 원산지 충족 여부 판정"</td></tr>
+    <tr><td><strong>F</strong>ormat (형식)</td><td>원하는 출력 형태</td><td>"표로 정리하고 판정 근거 설명"</td></tr>
+  </table>
+
+  <h2>예시: 나쁜 vs 좋은 프롬프트</h2>
+  <div class="compare">
+    <div class="bad">
+      <h3>❌ 나쁜 프롬프트</h3>
+      <pre>이 제품 원산지 판정해줘</pre>
+      <p>→ 정보 부족, 모호함</p>
+    </div>
+    <div class="good">
+      <h3>✅ 좋은 프롬프트</h3>
+      <pre>[역할]
+당신은 10년 경력의 원산지 판정 전문가입니다.
+
+[맥락]
+- 적용 협정: 한-미 FTA
+- 완제품 HS코드: 8471.30
+- 수출국: 한국
+
+[지시]
+아래 BOM을 분석하여:
+1. 세번변경기준 충족 여부
+2. 부가가치기준 충족 여부
+를 판정해주세요.
+
+[BOM 데이터]
+...
+
+[형식]
+- 판정 결과를 표로 정리
+- 각 부품별 원산지 상태 표시
+- 최종 결론과 근거 설명</pre>
+    </div>
+  </div>
+
+  <h2>프롬프트 팁</h2>
+  <div class="card">
+    <ul>
+      <li>📌 <strong>구체적으로</strong> - "좋은 답변" X → "3가지 핵심 포인트로" O</li>
+      <li>📌 <strong>예시 제공</strong> - 원하는 출력 형태 보여주기</li>
+      <li>📌 <strong>단계별 지시</strong> - "먼저 ~하고, 다음으로 ~해줘"</li>
+      <li>📌 <strong>제약 조건</strong> - "한국어로", "100자 이내로"</li>
+    </ul>
+  </div>
+
+  <h2>fect 프로젝트 연결</h2>
+  <div class="card">
+    <ul>
+      <li>AI 에이전트의 <span class="highlight">시스템 프롬프트</span> 설계</li>
+      <li>원산지 판정 요청 시 필요한 정보 구조화</li>
+      <li>사용자 입력을 좋은 프롬프트로 변환하는 로직</li>
+      <li>일관된 응답 형식을 위한 출력 포맷 지정</li>
+    </ul>
+  </div>
+</body>
+</html>

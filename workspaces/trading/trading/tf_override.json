@@ -1,0 +1,20 @@
+{
+  "updated": "2026-02-14T22:59:00",
+  "version": "v16",
+  "strategy": "더+지+추",
+  "override": {
+    "NAS100": ["M15", "H1", "H2", "H4"],
+    "XAUUSD": ["M5", "M15", "H1", "H2", "H4"],
+    "BTCUSD": ["M15", "H1"],
+    "USOUSD": ["H1", "M15", "H4", "H2"],
+    "EURUSD": ["M5", "H2", "M15", "H4", "H1"]
+  },
+  "excluded": {
+    "NAS100": ["M5", "M30"],
+    "XAUUSD": ["M30"],
+    "BTCUSD": ["M5", "H2", "H4", "M30"],
+    "USOUSD": ["M5", "M30"],
+    "EURUSD": ["M30"]
+  },
+  "notes": "90일 백테스트 기준 흑자 TF만 포함"
+}

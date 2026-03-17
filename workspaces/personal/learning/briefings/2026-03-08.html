@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주간 복습 브리핑 - 2026.03.08</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: #e4e4e4; min-height: 100vh; padding: 20px; }
+        .container { max-width: 700px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; padding: 25px; background: rgba(255,255,255,0.05); border-radius: 16px; }
+        .header h1 { color: #ffd54f; font-size: 1.5rem; margin-bottom: 5px; }
+        .header .date { color: #81c784; font-size: 1.1rem; }
+        .header .day { color: #4fc3f7; font-size: 0.9rem; margin-top: 5px; }
+        
+        .rest-card { background: linear-gradient(135deg, rgba(129, 199, 132, 0.15) 0%, rgba(79, 195, 247, 0.15) 100%); border: 1px solid rgba(129, 199, 132, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 20px; text-align: center; }
+        .rest-card h2 { color: #81c784; font-size: 1.2rem; margin-bottom: 10px; }
+        .rest-card p { font-size: 0.95rem; }
+        
+        .section { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .section h2 { color: #4fc3f7; font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .section h3 { color: #ffd54f; font-size: 1rem; margin: 15px 0 10px; }
+        
+        .progress-bar { background: rgba(255,255,255,0.1); border-radius: 10px; height: 20px; overflow: hidden; margin: 15px 0; }
+        .progress-fill { background: linear-gradient(90deg, #4fc3f7, #81c784); height: 100%; border-radius: 10px; transition: width 0.5s; }
+        
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 20px 0; }
+        .stat { background: rgba(255,255,255,0.08); padding: 15px; border-radius: 8px; text-align: center; }
+        .stat .value { color: #ffd54f; font-size: 1.5rem; font-weight: bold; }
+        .stat .label { color: #aaa; font-size: 0.8rem; margin-top: 5px; }
+        
+        .week-review { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .topic { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 15px; border-left: 3px solid; }
+        .topic.trade { border-color: #4fc3f7; }
+        .topic.ai { border-color: #ba68c8; }
+        .topic .tag { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .topic .title { font-size: 0.95rem; color: #fff; margin: 8px 0; }
+        .topic .desc { font-size: 0.85rem; color: #aaa; }
+        
+        .key-terms { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+        .term { background: rgba(79, 195, 247, 0.2); color: #4fc3f7; padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; }
+        .term.ai { background: rgba(186, 104, 200, 0.2); color: #ba68c8; }
+        
+        .quiz { background: rgba(255, 213, 79, 0.1); border: 1px solid rgba(255, 213, 79, 0.2); border-radius: 12px; padding: 20px; margin: 20px 0; }
+        .quiz h3 { color: #ffd54f; margin-bottom: 15px; }
+        .quiz-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .quiz-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .quiz-q { color: #fff; margin-bottom: 8px; }
+        .quiz-a { color: #81c784; font-size: 0.9rem; }
+        
+        .next-week { background: rgba(129, 199, 132, 0.1); border: 1px solid rgba(129, 199, 132, 0.2); border-radius: 12px; padding: 20px; }
+        .next-week h2 { color: #81c784; margin-bottom: 15px; }
+        .next-week ul { padding-left: 20px; }
+        .next-week li { margin-bottom: 8px; }
+        
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 0.8rem; }
+        
+        @media (max-width: 600px) { 
+            .week-review { grid-template-columns: 1fr; } 
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 주간 복습 브리핑</h1>
+            <div class="date">2026년 3월 8일 일요일</div>
+            <div class="day">Week 1 완료 - 휴식 & 복습</div>
+        </div>
+
+        <div class="rest-card">
+            <h2>☕ 오늘은 휴식일입니다</h2>
+            <p>한 주간 배운 내용을 가볍게 복습하고, 다음 주를 준비하는 시간입니다.</p>
+        </div>
+
+        <div class="section">
+            <h2>Week 1 학습 진행률</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 18%;"></div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="value">5</div>
+                    <div class="label">완료 일차</div>
+                </div>
+                <div class="stat">
+                    <div class="value">10</div>
+                    <div class="label">학습 주제</div>
+                </div>
+                <div class="stat">
+                    <div class="value">18%</div>
+                    <div class="label">Phase 1 진행</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>이번 주 학습 요약</h2>
+            <div class="week-review">
+                <div class="topic trade">
+                    <div class="tag">무역 도메인</div>
+                    <div class="title">Day 1-5 핵심</div>
+                    <div class="desc">무역 기본 용어, HS코드, 원산지 개념, FTA, PSR</div>
+                </div>
+                <div class="topic ai">
+                    <div class="tag">AI/RAG 기술</div>
+                    <div class="title">Day 1-5 핵심</div>
+                    <div class="desc">LLM 기초, 프롬프트, Tool Use, RAG, 청킹/임베딩</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>무역 도메인 핵심 키워드</h2>
+            <div class="key-terms">
+                <span class="term">FOB/CIF</span>
+                <span class="term">HS Code</span>
+                <span class="term">원산지</span>
+                <span class="term">FTA</span>
+                <span class="term">PSR</span>
+                <span class="term">CTC (세번변경)</span>
+                <span class="term">RVC (부가가치)</span>
+                <span class="term">C/O</span>
+            </div>
+            <h3>핵심 개념 복습</h3>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+                <li><strong>HS Code:</strong> 국제 통일 상품 분류 체계 (6단위 국제 공통)</li>
+                <li><strong>원산지:</strong> 물품의 국적, 특혜/비특혜로 구분</li>
+                <li><strong>PSR:</strong> 품목별 원산지결정기준 (CTC/RVC/공정기준)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>AI/RAG 기술 핵심 키워드</h2>
+            <div class="key-terms">
+                <span class="term ai">LLM</span>
+                <span class="term ai">토큰</span>
+                <span class="term ai">프롬프트</span>
+                <span class="term ai">Tool Use</span>
+                <span class="term ai">RAG</span>
+                <span class="term ai">임베딩</span>
+                <span class="term ai">벡터DB</span>
+                <span class="term ai">청킹</span>
+            </div>
+            <h3>핵심 개념 복습</h3>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+                <li><strong>RAG:</strong> 검색 증강 생성 - 외부 지식을 LLM에 제공</li>
+                <li><strong>임베딩:</strong> 텍스트를 벡터(숫자 배열)로 변환</li>
+                <li><strong>청킹:</strong> 문서를 의미 단위로 분할하는 전략</li>
+            </ul>
+        </div>
+
+        <div class="quiz">
+            <h3>📝 간단 복습 퀴즈</h3>
+            <div class="quiz-item">
+                <div class="quiz-q">Q1. HS Code에서 4단위 변경 기준을 무엇이라 하나요?</div>
+                <div class="quiz-a">A: CTH (Change of Tariff Heading)</div>
+            </div>
+            <div class="quiz-item">
+                <div class="quiz-q">Q2. RAG에서 문서를 벡터로 변환하는 모델은?</div>
+                <div class="quiz-a">A: 임베딩(Embedding) 모델</div>
+            </div>
+            <div class="quiz-item">
+                <div class="quiz-q">Q3. RVC 계산에서 "비원산지 재료비를 빼는 방식"은?</div>
+                <div class="quiz-a">A: 공제법 (Build-down Method)</div>
+            </div>
+        </div>
+
+        <div class="next-week">
+            <h2>다음 주 학습 예정 (Week 2)</h2>
+            <ul>
+                <li><strong>Day 6:</strong> 누적기준/최소기준 + 벡터DB/하이브리드 검색</li>
+                <li><strong>Day 7:</strong> 직접운송원칙 + 검색 최적화 (리랭킹)</li>
+                <li><strong>Day 8:</strong> 원산지 증명서(C/O) + Agentic RAG</li>
+            </ul>
+            <p style="margin-top: 15px; color: #81c784;">fect 프로젝트와 연계하여 실습 강화 예정</p>
+        </div>
+
+        <div class="footer">
+            J.A.R.V.I.S. Weekly Review Briefing<br>
+            Generated: 2026-03-08 07:00 KST
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4 - HS Code (관세율표 분류체계)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.7; background: #0f172a; color: #e2e8f0; padding: 20px; max-width: 800px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin-bottom: 8px; font-size: 1.8rem; }
+    .date { color: #64748b; margin-bottom: 24px; }
+    h2 { color: #22d3ee; margin: 24px 0 12px; border-left: 4px solid #22d3ee; padding-left: 12px; }
+    h3 { color: #a78bfa; margin: 16px 0 8px; }
+    p { margin-bottom: 12px; }
+    .highlight { background: #1e293b; border-radius: 8px; padding: 16px; margin: 16px 0; border-left: 3px solid #f59e0b; }
+    .example { background: #0c4a6e; border-radius: 8px; padding: 16px; margin: 16px 0; }
+    code { background: #334155; padding: 2px 6px; border-radius: 4px; font-family: 'Monaco', monospace; color: #fbbf24; }
+    ul, ol { margin-left: 24px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    .key-point { background: linear-gradient(135deg, #1e3a5f, #1e293b); border-radius: 8px; padding: 16px; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    th, td { border: 1px solid #334155; padding: 10px; text-align: left; }
+    th { background: #1e293b; color: #38bdf8; }
+    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #334155; color: #64748b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Day 4 - HS Code (관세율표 분류체계)</h1>
+  <p class="date">2026년 3월 1일 (일) | 무역 도메인</p>
+
+  <h2>HS Code란?</h2>
+  <p><strong>HS Code</strong> (Harmonized System Code)는 국제적으로 통일된 상품 분류 코드입니다. 세계관세기구(WCO)가 제정했으며, 전 세계 200개 이상의 국가에서 사용합니다.</p>
+  
+  <div class="highlight">
+    <strong>핵심 포인트:</strong> HS Code는 무역의 "언어"입니다. 동일한 상품이라도 HS Code가 다르면 관세율, FTA 혜택, 수출입 요건이 완전히 달라집니다.
+  </div>
+
+  <h2>HS Code 구조</h2>
+  <p>HS Code는 6자리가 국제 공통이며, 각 국가가 추가 자릿수를 더해 사용합니다.</p>
+  
+  <table>
+    <tr><th>자릿수</th><th>명칭</th><th>예시 (스마트폰)</th></tr>
+    <tr><td>1-2자리</td><td>류 (Chapter)</td><td><code>85</code> - 전기기기</td></tr>
+    <tr><td>3-4자리</td><td>호 (Heading)</td><td><code>8517</code> - 전화기</td></tr>
+    <tr><td>5-6자리</td><td>소호 (Subheading)</td><td><code>851712</code> - 셀룰러 전화기</td></tr>
+    <tr><td>7-10자리</td><td>국가별 세분류</td><td><code>8517120000</code> (한국 HSK)</td></tr>
+  </table>
+
+  <h2>실무 예시</h2>
+  <div class="example">
+    <h3>예시: 노트북 컴퓨터</h3>
+    <ul>
+      <li><code>8471.30</code> - 휴대용 자동자료처리기계 (무게 10kg 이하)</li>
+      <li>한국 HSK: <code>8471.30.1000</code></li>
+      <li>기본 관세율: 0%</li>
+      <li>FTA 영향: 이미 0%이므로 추가 혜택 없음</li>
+    </ul>
+  </div>
+
+  <div class="example">
+    <h3>예시: 면 티셔츠</h3>
+    <ul>
+      <li><code>6109.10</code> - 면으로 만든 티셔츠</li>
+      <li>기본 관세율: 13%</li>
+      <li>한-베트남 FTA: 0% (원산지 증명 필요)</li>
+      <li>→ FTA 활용 시 13% 절감!</li>
+    </ul>
+  </div>
+
+  <h2>HS Code가 중요한 이유</h2>
+  <div class="key-point">
+    <ol>
+      <li><strong>관세율 결정</strong>: 품목마다 0%~수백% 관세율 적용</li>
+      <li><strong>FTA 원산지 기준</strong>: HS Code별로 충족해야 할 원산지 결정기준이 다름</li>
+      <li><strong>수출입 요건</strong>: 특정 HS Code는 허가/검역/인증 필요</li>
+      <li><strong>무역 통계</strong>: 수출입 통계의 기준 단위</li>
+    </ol>
+  </div>
+
+  <h2>fect 프로젝트 연관성</h2>
+  <p>원산지확인 모듈에서 HS Code는 핵심 입력값입니다:</p>
+  <ul>
+    <li>HS Code → 해당 FTA의 PSR (품목별 원산지기준) 조회</li>
+    <li>PSR 충족 여부 판정 → 원산지 인정 여부 결정</li>
+    <li>AI 에이전트가 BOM 분석 시 각 부품의 HS Code 매핑 필요</li>
+  </ul>
+
+  <h2>학습 체크리스트</h2>
+  <ul>
+    <li>☑️ HS Code 6자리 국제 공통 구조 이해</li>
+    <li>☑️ 류-호-소호 계층 구조 파악</li>
+    <li>☑️ HS Code와 관세율/FTA 혜택의 관계 이해</li>
+    <li>☐ 실제 관세법령정보포털에서 HS Code 검색 실습 (선택)</li>
+  </ul>
+
+  <div class="footer">
+    <p>Day 4 완료 | 다음: Day 5 - 원산지결정기준 (PSR) 심화</p>
+  </div>
+</body>
+</html>

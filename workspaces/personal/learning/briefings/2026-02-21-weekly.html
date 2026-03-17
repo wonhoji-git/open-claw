@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 2 학습 브리핑</title>
+  <style>
+    :root{--primary:#10b981;--accent:#f59e0b;--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--success:#22c55e;--warning:#eab308}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:1.5rem;max-width:600px;margin:0 auto}
+    h1{font-size:1.5rem;color:var(--primary);margin-bottom:.3rem}
+    h2{font-size:1.1rem;margin:1.5rem 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+    .subtitle{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+    .card{background:var(--card);border-radius:12px;padding:1rem;margin:1rem 0}
+    .card.highlight{border-left:3px solid var(--primary)}
+    .card.warning{border-left:3px solid var(--warning)}
+    .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0}
+    .stat{background:var(--card);border-radius:10px;padding:.75rem;text-align:center}
+    .stat-value{font-size:1.5rem;font-weight:700;color:var(--primary)}
+    .stat-label{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.85rem}
+    th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--border)}
+    th{color:var(--primary);font-weight:600}
+    .tag{display:inline-block;padding:.15rem .4rem;border-radius:4px;font-size:.7rem;font-weight:600}
+    .tag-trade{background:#3b82f6;color:#fff}
+    .tag-ai{background:#8b5cf6;color:#fff}
+    .check{color:var(--success)}
+    ul{margin:.5rem 0 .5rem 1.2rem}
+    li{margin:.3rem 0;font-size:.9rem}
+    .progress-bar{background:var(--border);border-radius:10px;height:8px;overflow:hidden;margin:.5rem 0}
+    .progress-fill{background:linear-gradient(90deg,var(--primary),var(--accent));height:100%;border-radius:10px}
+    .next-section{background:linear-gradient(135deg,#1e3a5f,#1e293b);border-radius:12px;padding:1rem;margin-top:1.5rem}
+    .next-title{color:var(--accent);font-weight:600;margin-bottom:.5rem}
+  </style>
+</head>
+<body>
+  <h1>📊 Week 2 학습 브리핑</h1>
+  <p class="subtitle">2026년 2월 21일 토요일 · 주간 리뷰</p>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <div class="stat-value">7</div>
+      <div class="stat-label">학습 일차</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">25%</div>
+      <div class="stat-label">Phase 1 진행</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">14</div>
+      <div class="stat-label">학습 모듈</div>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" style="width:25%"></div>
+  </div>
+
+  <h2>이번 주 학습 내용</h2>
+  
+  <table>
+    <tr>
+      <th>일차</th>
+      <th>무역</th>
+      <th>AI</th>
+    </tr>
+    <tr>
+      <td>Day 1</td>
+      <td><span class="tag tag-trade">무역</span> 기본 용어 (FOB/CIF)</td>
+      <td><span class="tag tag-ai">AI</span> LLM 기초</td>
+    </tr>
+    <tr>
+      <td>Day 2</td>
+      <td><span class="tag tag-trade">무역</span> HS코드 개념</td>
+      <td><span class="tag tag-ai">AI</span> 프롬프트 기초</td>
+    </tr>
+    <tr>
+      <td>Day 3</td>
+      <td><span class="tag tag-trade">무역</span> 원산지 개념</td>
+      <td><span class="tag tag-ai">AI</span> Tool Use</td>
+    </tr>
+    <tr>
+      <td>Day 7</td>
+      <td><span class="tag tag-trade">무역</span> EPE 정산</td>
+      <td><span class="tag tag-ai">AI</span> Query Transformation</td>
+    </tr>
+  </table>
+
+  <h2>핵심 개념 요약</h2>
+
+  <div class="card highlight">
+    <strong>무역 도메인</strong>
+    <ul>
+      <li><strong>FOB/CIF</strong>: 인코텀즈 가격조건, RVC 계산에 영향</li>
+      <li><strong>HS코드</strong>: 6자리 국제, 10자리 국내 품목분류</li>
+      <li><strong>원산지</strong>: 특혜(FTA 관세) vs 비특혜(덤핑방지)</li>
+      <li><strong>EPE정산</strong>: 잠정가격 신고 후 6개월 내 정산</li>
+    </ul>
+  </div>
+
+  <div class="card highlight">
+    <strong>AI/RAG 기술</strong>
+    <ul>
+      <li><strong>LLM 기초</strong>: 토큰, 컨텍스트 윈도우, Temperature</li>
+      <li><strong>프롬프트</strong>: 역할-맥락-지시 구조</li>
+      <li><strong>Tool Use</strong>: 함수 호출로 외부 기능 연동</li>
+      <li><strong>Query Transformation</strong>: HyDE, Multi-Query로 검색 품질↑</li>
+    </ul>
+  </div>
+
+  <h2>fect 프로젝트 적용 포인트</h2>
+  <div class="card">
+    <ul>
+      <li>EPE 정산 기한 알림 시스템 (D-30/D-7/D-1)</li>
+      <li>HS코드 동의어 사전 구축 (Query Expansion용)</li>
+      <li>RVC 계산 시 FOB/CIF 차이 경고 로직</li>
+      <li>HyDE 기법으로 FTA 규정 검색 품질 향상</li>
+    </ul>
+  </div>
+
+  <div class="next-section">
+    <div class="next-title">📅 다음 주 예정 (Week 3)</div>
+    <table style="margin:0">
+      <tr>
+        <td><span class="tag tag-trade">무역</span></td>
+        <td>FTA별 원산지 규정 비교 (한-미, 한-EU)</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-ai">AI</span></td>
+        <td>LangGraph, MCP, 멀티 에이전트</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card warning" style="margin-top:1.5rem">
+    <strong>💡 선생님께 제안</strong>
+    <p style="margin-top:.5rem;font-size:.9rem">
+      주말에 10분만 투자하여 이번 주 학습 내용 중 fect에 바로 적용 가능한 것을 하나 선정해보시는 건 어떨까요? 
+      EPE 정산 알림 기능이 구현 난이도 대비 실용성이 높아 보입니다.
+    </p>
+  </div>
+
+  <p style="text-align:center;color:var(--muted);font-size:.75rem;margin-top:2rem">
+    J.A.R.V.I.S. · Phase 1 Week 2 Complete
+  </p>
+</body>
+</html>

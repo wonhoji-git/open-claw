@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 브리핑 - 2026년 2월 16일</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 1.8em; color: #00d4ff; margin-bottom: 10px; }
+        .header .date { color: #888; font-size: 1.1em; }
+        .header .week-badge {
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+        .track-trade { border-left-color: #00d4ff; }
+        .track-ai { border-left-color: #e94560; }
+        .track h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .track-trade h2 { color: #00d4ff; }
+        .track-ai h2 { color: #e94560; }
+        .topic-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+        .topic-content { line-height: 1.8; color: #ccc; }
+        .topic-content h3 {
+            color: #ffd700;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+        }
+        .topic-content ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        .topic-content li { margin-bottom: 8px; }
+        .highlight {
+            background: rgba(255,215,0,0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #ffd700;
+        }
+        .progress-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .progress-section h2 {
+            color: #888;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        .progress-trade .progress-fill { background: linear-gradient(90deg, #00d4ff, #0088ff); width: 33%; }
+        .progress-ai .progress-fill { background: linear-gradient(90deg, #e94560, #ff6b6b); width: 33%; }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .key-point {
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .key-point-ai {
+            background: rgba(233,69,96,0.1);
+            border: 1px solid rgba(233,69,96,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Daily Learning Briefing</h1>
+            <div class="date">2026년 2월 16일 월요일</div>
+            <div class="week-badge">WEEK 2 시작</div>
+        </header>
+
+        <section class="track track-trade">
+            <h2>📦 무역 도메인</h2>
+            <div class="topic-title">EPE(자율이행관세) 정산 개념</div>
+            <div class="topic-content">
+                <h3>오늘의 학습 목표</h3>
+                <ul>
+                    <li>EPE(자율이행관세) 제도의 정의와 도입 배경 이해</li>
+                    <li>수출입 AEO 업체에 부여되는 EPE 혜택 파악</li>
+                    <li>일반 통관 vs EPE 통관 프로세스 비교</li>
+                </ul>
+
+                <div class="key-point">
+                    <strong>핵심 포인트</strong><br>
+                    EPE는 <span class="highlight">수입자 자율정산</span> 제도로, 관세 납부를 수입 후 일정 기간 내 자율적으로 정산하는 방식입니다. AEO(수출입안전관리우수업체) 인증 기업에 부여되는 특혜로, 통관 신속화와 현금흐름 개선 효과가 있습니다.
+                </div>
+
+                <h3>Week 1 복습 연결</h3>
+                <ul>
+                    <li>지난주 학습한 FTA 원산지 증명과 EPE 정산은 밀접한 연관</li>
+                    <li>원산지 결정 → HS Code 분류 → 관세율 적용 → EPE 정산의 흐름</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="track track-ai">
+            <h2>🤖 AI/RAG 기술</h2>
+            <div class="topic-title">Hybrid Search (하이브리드 검색)</div>
+            <div class="topic-content">
+                <h3>오늘의 학습 목표</h3>
+                <ul>
+                    <li>Sparse Retrieval(BM25)과 Dense Retrieval(Vector)의 차이 이해</li>
+                    <li>Hybrid Search가 필요한 이유와 적용 시나리오</li>
+                    <li>RRF(Reciprocal Rank Fusion) 알고리즘 이해</li>
+                </ul>
+
+                <div class="key-point key-point-ai">
+                    <strong>핵심 포인트</strong><br>
+                    <span class="highlight">Hybrid Search</span>는 키워드 기반(BM25)과 의미 기반(Vector) 검색을 결합합니다. 키워드 검색은 정확한 용어 매칭에 강하고, 벡터 검색은 의미적 유사성 파악에 강합니다. 무역 도메인처럼 전문 용어가 많은 경우 Hybrid가 효과적입니다.
+                </div>
+
+                <h3>fect 프로젝트 적용 포인트</h3>
+                <ul>
+                    <li>HS Code, 원산지 규정 등 정확한 코드 검색: BM25 활용</li>
+                    <li>"이 제품의 관세율은?" 같은 자연어 질의: Vector 검색 활용</li>
+                    <li>두 방식을 조합한 Hybrid Search로 최적의 검색 품질 확보</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <h2>전체 진도 현황</h2>
+            <div class="progress-label">
+                <span>무역 도메인</span>
+                <span>Week 2/3 (33%)</span>
+            </div>
+            <div class="progress-bar progress-trade">
+                <div class="progress-fill"></div>
+            </div>
+            
+            <div class="progress-label">
+                <span>AI/RAG 기술</span>
+                <span>Week 2/3 (33%)</span>
+            </div>
+            <div class="progress-bar progress-ai">
+                <div class="progress-fill"></div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Generated by J.A.R.V.I.S. | fect 프로젝트 학습 지원
+        </footer>
+    </div>
+</body>
+</html>

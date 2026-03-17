@@ -1,0 +1,14 @@
+{
+  "name": "kimjiksun-trading-system",
+  "version": "0.1.0",
+  "description": "김직선 WB 전략 자동 트레이딩 시스템",
+  "main": "src/server/webhook-server.js",
+  "scripts": {
+    "start": "node src/server/webhook-server.js",
+    "dev": "node --watch src/server/webhook-server.js",
+    "test:webhook": "curl -X POST http://localhost:3000/webhook -H 'Content-Type: application/json' -d '{\"ticker\":\"NAS100\",\"action\":\"long\",\"price\":19800,\"stop_loss\":19750,\"take_profit\":20050}'"
+  },
+  "keywords": ["trading", "mt5", "tradingview", "webhook"],
+  "author": "trading-agent",
+  "license": "MIT"
+}

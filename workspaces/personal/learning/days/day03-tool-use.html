@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3: Tool Use / Function Calling</title>
+  <style>
+    :root { --primary: #7c3aed; --success: #16a34a; --bg: #f8fafc; --card-bg: #fff; --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem; max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); }
+    h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    .meta { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .card { background: var(--card-bg); border-radius: 12px; padding: 1.25rem; margin: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid var(--primary); }
+    .card h3 { margin-top: 0; }
+    ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+    li { margin: 0.3rem 0; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); font-weight: 600; }
+    .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500; }
+    .badge.success { background: #dcfce7; color: var(--success); }
+    .highlight { background: #ede9fe; padding: 0.1rem 0.3rem; border-radius: 2px; }
+    .flow { display: flex; flex-direction: column; gap: 0.5rem; }
+    .flow-item { background: var(--card-bg); padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); }
+    .flow-arrow { text-align: center; color: var(--primary); font-weight: bold; }
+    @media (max-width: 480px) { body { padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <h1>🔧 Day 3: Tool Use / Function Calling</h1>
+  <p class="meta">학습일: 2026-02-11 · 소요시간: 15분 · <span class="badge success">학습중</span></p>
+
+  <h2>Tool Use란?</h2>
+  <div class="card">
+    <p><strong>LLM이 외부 도구(함수)를 호출</strong>해서 실제 작업을 수행하는 기능</p>
+    <p>LLM 혼자서는 못하는 것: 실시간 데이터, DB 조회, 파일 저장, API 호출</p>
+  </div>
+
+  <h2>작동 흐름</h2>
+  <div class="flow">
+    <div class="flow-item">👤 사용자: "서울 날씨 알려줘"</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item">🤖 LLM: "get_weather 도구를 사용해야겠다"<br><code>get_weather(location="서울")</code></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item">⚙️ 시스템: 실제 날씨 API 호출 → 결과 반환</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-item">🤖 LLM: "서울은 현재 맑고 5도입니다"</div>
+  </div>
+
+  <h2>도구 정의 예시</h2>
+  <pre>{
+  "name": "search_hs_code",
+  "description": "HS코드로 품목 정보 조회",
+  "parameters": {
+    "hs_code": {
+      "type": "string",
+      "description": "조회할 HS코드 (6~10자리)"
+    }
+  }
+}</pre>
+
+  <h2>왜 중요한가?</h2>
+  <table>
+    <tr><th>LLM 단독</th><th>LLM + Tool</th></tr>
+    <tr><td>학습 데이터까지만 앎</td><td>실시간 정보 접근</td></tr>
+    <tr><td>대화만 가능</td><td>실제 작업 수행</td></tr>
+    <tr><td>할루시네이션 위험</td><td>정확한 데이터 기반 응답</td></tr>
+  </table>
+
+  <h2>fect 프로젝트 연결</h2>
+  <div class="card">
+    <h3>fect AI 에이전트에 필요한 Tools</h3>
+    <ul>
+      <li><strong>search_hs_code</strong>: HS코드 → 품목 정보</li>
+      <li><strong>get_psr</strong>: HS코드 + FTA → 원산지결정기준</li>
+      <li><strong>calculate_rvc</strong>: BOM → 부가가치율 계산</li>
+      <li><strong>check_tariff</strong>: HS코드 → 관세율 조회</li>
+      <li><strong>save_determination</strong>: 판정 결과 저장</li>
+    </ul>
+  </div>
+
+  <h2>핵심 요약</h2>
+  <div class="card">
+    <ul>
+      <li>🔧 Tool = LLM이 호출할 수 있는 외부 함수</li>
+      <li>📡 실시간 데이터, DB, API 연결 가능</li>
+      <li>🎯 할루시네이션 줄이고 정확도 향상</li>
+      <li>🏗️ AI 에이전트의 핵심 구성 요소</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,379 @@
+{
+  // ── 로깅 ──
+  "logging": {
+    "level": "info",
+    "file": "~/.openclaw/logs/openclaw.log",
+    "redactSensitive": "tools"
+  },
+
+  // ── 에이전트 정의 ──
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-opus-4-5",
+        "fallbacks": [
+          "anthropic/claude-sonnet-4-5"
+        ]
+      },
+      "workspace": "~/.openclaw/workspaces/personal",
+      "bootstrapMaxChars": 30000,
+      "sandbox": {
+        "mode": "off",
+        "docker": {
+          "image": "openclaw/sandbox:latest",
+          "readOnlyRoot": true,
+          "network": "none",
+          "memory": "4g",
+          "cpus": 4
+        }
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      },
+      "compaction": {
+        "reserveTokensFloor": 80000,
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 16000
+        }
+      }
+    },
+    "list": [
+      // ── Telegram 에이전트 (개인 접근 경계) ──
+      {
+        "id": "personal-agent",
+        "name": "개인 업무 자동화 에이전트",
+        "workspace": "~/.openclaw/workspaces/personal",
+        "model": {
+          "primary": "anthropic/claude-opus-4-5",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-5"
+          ]
+        }
+      },
+      {
+        "id": "trading-agent",
+        "name": "선물투자 자동화 에이전트",
+        "workspace": "~/.openclaw/workspaces/trading",
+        "model": {
+          "primary": "anthropic/claude-opus-4-5",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-5"
+          ]
+        },
+        "heartbeat": {
+          "prompt": "heartbeat"
+        }
+      },
+      // ── Slack 에이전트 (회사 접근 경계) ──
+      {
+        "id": "fect-api-agent",
+        "name": "fect-api-portal 유지보수 에이전트",
+        "workspace": "~/.openclaw/workspaces/fect-api-portal",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-5",
+          "fallbacks": [
+            "anthropic/claude-haiku-4-5"
+          ]
+        }
+      },
+      {
+        "id": "fect-app-agent",
+        "name": "fect-app-portal 유지보수 에이전트",
+        "workspace": "~/.openclaw/workspaces/fect-app-portal",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-5",
+          "fallbacks": [
+            "anthropic/claude-haiku-4-5"
+          ]
+        }
+      },
+      {
+        "id": "fect-admin-agent",
+        "name": "fect-app-admin 유지보수 에이전트",
+        "workspace": "~/.openclaw/workspaces/fect-app-admin",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-5",
+          "fallbacks": [
+            "anthropic/claude-haiku-4-5"
+          ]
+        }
+      },
+      {
+        "id": "mvp-agent",
+        "name": "MVP 신규 프로젝트 에이전트",
+        "workspace": "~/.openclaw/workspaces/mvp-scaffold",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-5",
+          "fallbacks": [
+            "anthropic/claude-haiku-4-5"
+          ]
+        }
+      },
+      {
+        "id": "openclaw-lab-agent",
+        "name": "OpenClaw 소스코드 분석 에이전트",
+        "workspace": "~/.openclaw/workspaces/openclaw-lab",
+        "model": {
+          "primary": "anthropic/claude-opus-4-5",
+          "fallbacks": [
+            "anthropic/claude-sonnet-4-5"
+          ]
+        }
+      },
+      {
+        "id": "fect-maintenance-agent",
+        "name": "fect 유지보수 오케스트레이션 에이전트",
+        "workspace": "~/.openclaw/workspaces/fect-maintenance",
+        "model": {
+          "primary": "anthropic/claude-sonnet-4-5",
+          "fallbacks": [
+            "anthropic/claude-haiku-4-5"
+          ]
+        }
+      }
+    ]
+  },
+
+  // ── 도구 정책 ──
+  "tools": {
+    "profile": "coding",
+    "allow": [],
+    "deny": [],
+    "elevated": {
+      "enabled": false
+    }
+  },
+
+  // ── 채널 → 에이전트 바인딩 ──
+  // ⚠️ Telegram 멀티 계정: accountId만 사용 (peer 필드 사용 금지)
+  //    peer를 넣으면 peer-level 매칭이 우선하여 첫 번째 바인딩에 모든 메시지가 라우팅됨.
+  //    match resolution order: peer → guildId → teamId → exact accountId → wildcard accountId → default agent
+  "bindings": [
+    // Telegram: accountId 기반 라우팅 (DM + Group 모두 동일 에이전트로 라우팅)
+    { "agentId": "trading-agent", "match": { "channel": "telegram", "accountId": "trading" } },
+    { "agentId": "personal-agent", "match": { "channel": "telegram", "accountId": "default" } },
+    // MVP 봇 (@wonhoji_mvp_bot)
+    { "agentId": "mvp-agent", "match": { "channel": "telegram", "accountId": "mvp" } },
+    // Lab 봇 (@wonhoji_lab_bot)
+    { "agentId": "openclaw-lab-agent", "match": { "channel": "telegram", "accountId": "lab" } },
+    // Slack: #fect-maintenance 단일 채널 → fect-maintenance-agent (오케스트레이터)
+    // fect-api-agent, fect-app-agent는 Slack 바인딩 없음 — maintenance-agent가 Team 모드로 위임
+    {
+      "agentId": "fect-maintenance-agent",
+      "match": {
+        "channel": "slack",
+        "peer": { "kind": "channel", "id": "${keychain:SLACK_CHANNEL_FECT_MAINTENANCE}" }
+      }
+    }
+  ],
+
+  // ── 명령어 ──
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+
+  // ── 세션 관리 ──
+  "session": {
+    "scope": "per-sender",
+    "reset": {
+      "mode": "daily",
+      "atHour": 4,
+      "idleMinutes": 60
+    }
+  },
+
+  // ── 채널 ──
+  "channels": {
+    // Telegram: 개인 접근 경계
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "${keychain:TELEGRAM_BOT_TOKEN}",
+      "groups": {
+        "*": { "requireMention": true }
+      },
+      "groupPolicy": "allowlist",
+      "streamMode": "partial",
+      "accounts": {
+        // Personal 봇 (@wonhoji_personal_bot)
+        "default": {
+          "name": "Personal Bot",
+          "enabled": true,
+          "dmPolicy": "pairing",
+          "botToken": "${keychain:TELEGRAM_BOT_TOKEN}",
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": { "requireMention": true }
+          },
+          "streamMode": "partial"
+        },
+        // Trading 봇 (@wonhoji_trading_bot)
+        "trading": {
+          "name": "Trading Bot",
+          "enabled": true,
+          "dmPolicy": "pairing",
+          "botToken": "${keychain:TELEGRAM_BOT_TOKEN_TRADING}",
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": { "requireMention": true }
+          },
+          "streamMode": "partial"
+        },
+        // MVP 봇 (@wonhoji_mvp_bot)
+        "mvp": {
+          "name": "MVP Bot",
+          "enabled": true,
+          "dmPolicy": "pairing",
+          "botToken": "${keychain:TELEGRAM_BOT_TOKEN_MVP}",
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": { "requireMention": true }
+          },
+          "streamMode": "partial"
+        },
+        // Lab 봇 (@wonhoji_lab_bot)
+        "lab": {
+          "name": "Lab Bot",
+          "enabled": true,
+          "dmPolicy": "pairing",
+          "botToken": "${keychain:TELEGRAM_BOT_TOKEN_LAB}",
+          "groupPolicy": "allowlist",
+          "groups": {
+            "*": { "requireMention": true }
+          },
+          "streamMode": "partial"
+        }
+      }
+    },
+    // Slack: 회사 접근 경계 (시크릿 등록 후 enabled: true로 변경)
+    "slack": {
+      "mode": "socket",
+      "webhookPath": "/slack/events",
+      "enabled": false,
+      "botToken": "${keychain:SLACK_BOT_TOKEN}",
+      "appToken": "${keychain:SLACK_APP_TOKEN}",
+      "userTokenReadOnly": true,
+      "groupPolicy": "allowlist",
+      "dm": {
+        "enabled": true,
+        "policy": "pairing"
+      },
+      "channels": {
+        "#fect-maintenance": { "allow": true, "requireMention": false }
+      }
+    }
+  },
+
+  // ── 게이트웨이 ──
+  "gateway": {
+    "port": 28891,
+    "mode": "local",
+    "bind": "loopback",
+    "tls": {
+      "enabled": false  // loopback 전용 → TLS 불필요 (wss/ws 프로토콜 불일치로 RPC probe 실패 방지)
+    },
+    "auth": {
+      "token": "${keychain:GATEWAY_AUTH_TOKEN}"
+    }
+  },
+
+  // ── 스킬 설정 ──
+  "skills": {
+    "entries": {
+      // trading workspace
+      "exchange-api": {
+        "enabled": true,
+        "env": {
+          "EXCHANGE_API_KEY": "${keychain:EXCHANGE_API_KEY}",
+          "EXCHANGE_SECRET_KEY": "${keychain:EXCHANGE_SECRET_KEY}"
+        }
+      },
+      "technical-analysis": { "enabled": true },
+      "portfolio-monitor": { "enabled": true },
+      // personal workspace
+      "task-automation": { "enabled": true },
+      "project-helper": { "enabled": true },
+      // fect-api-portal workspace
+      "api-dev": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      "api-test": { "enabled": true },
+      "api-deploy": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      // fect-app-portal workspace
+      "app-dev": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      "app-test": { "enabled": true },
+      "app-deploy": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      // fect-app-admin workspace
+      "admin-dev": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      "admin-test": { "enabled": true },
+      "admin-deploy": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      // mvp-scaffold workspace
+      "project-scaffold": {
+        "enabled": true,
+        "env": { "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}" }
+      },
+      "boilerplate": { "enabled": true },
+      "stack-setup": { "enabled": true },
+      "project-analysis": { "enabled": true },
+      "team-delegation": {
+        "enabled": true,
+        "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }
+      },
+      // fect-maintenance workspace
+      "task-analysis": { "enabled": true },
+      "task-delegation": {
+        "enabled": true,
+        "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }
+      },
+      // openclaw-lab workspace
+      "codebase-analysis": { "enabled": true },
+      "pattern-extraction": { "enabled": true },
+      "agent-design-review": { "enabled": true },
+      "learning-journal": { "enabled": true },
+      // 공유 스킬 (mvp-scaffold + fect-maintenance 양쪽에서 사용)
+      "progress-tracking": {
+        "enabled": true,
+        "env": {
+          "GITHUB_TOKEN": "${keychain:GITHUB_TOKEN}",
+          "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+        }
+      },
+      "team-orchestration": {
+        "enabled": true,
+        "env": { "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1" }
+      }
+    }
+  },
+
+  // ── 메시지 ──
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+
+  // ── 플러그인 ──
+  "plugins": {
+    "entries": {
+      "telegram": { "enabled": true },
+      "slack": { "enabled": true }
+    }
+  }
+}

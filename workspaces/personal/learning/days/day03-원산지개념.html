@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3: 원산지란?</title>
+  <style>
+    :root { --primary: #2563eb; --success: #16a34a; --warning: #d97706; --bg: #f8fafc; --card-bg: #fff; --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem; max-width: 800px; margin: 0 auto; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); }
+    h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; }
+    .meta { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .card { background: var(--card-bg); border-radius: 12px; padding: 1.25rem; margin: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid var(--primary); }
+    .card h3 { margin-top: 0; }
+    ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+    li { margin: 0.3rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); font-weight: 600; }
+    .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500; }
+    .badge.success { background: #dcfce7; color: var(--success); }
+    .highlight { background: #fef3c7; padding: 0.1rem 0.3rem; border-radius: 2px; }
+    @media (max-width: 480px) { body { padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <h1>🌍 Day 3: 원산지란?</h1>
+  <p class="meta">학습일: 2026-02-11 · 소요시간: 15분 · <span class="badge success">학습중</span></p>
+
+  <h2>원산지 = 물품이 "태어난 나라"</h2>
+  <div class="card">
+    <p>단순히 "어디서 왔나"가 아니라, <strong>어디서 실질적으로 만들어졌나</strong>를 판정</p>
+    <p>여러 나라를 거쳐 만들어진 제품은 → 원산지 결정기준으로 판정</p>
+  </div>
+
+  <h2>특혜 vs 비특혜</h2>
+  <table>
+    <tr><th>구분</th><th>특혜 원산지</th><th>비특혜 원산지</th></tr>
+    <tr><td>기준</td><td>FTA 협정별 규정</td><td>WTO 일반 규정</td></tr>
+    <tr><td>목적</td><td><span class="highlight">관세 혜택</span></td><td>통계, 원산지 표시</td></tr>
+    <tr><td>엄격도</td><td>더 엄격</td><td>상대적 완화</td></tr>
+    <tr><td>증빙</td><td>원산지증명서(C/O) 필수</td><td>필요시 증빙</td></tr>
+  </table>
+
+  <h2>왜 중요한가?</h2>
+  <div class="card">
+    <h3>💰 관세 차이 예시 (한-미 FTA)</h3>
+    <table>
+      <tr><th>상황</th><th>관세율</th></tr>
+      <tr><td>원산지 충족 (한국산)</td><td><strong>0%</strong></td></tr>
+      <tr><td>원산지 미충족</td><td>기본세율 (예: 8%)</td></tr>
+    </table>
+    <p style="margin-top: 1rem;">→ 1억원 제품이면 <strong>800만원 차이</strong></p>
+  </div>
+
+  <h2>원산지 결정기준 미리보기</h2>
+  <div class="card">
+    <ul>
+      <li><strong>완전생산기준</strong>: 한 나라에서 100% 생산 (농산물, 광물)</li>
+      <li><strong>실질변형기준</strong>: 여러 나라 거쳐도 "실질적 변형" 발생 시
+        <ul>
+          <li>세번변경기준 (HS코드 변경)</li>
+          <li>부가가치기준 (일정 비율 이상 부가가치)</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <h2>fect 프로젝트 연결</h2>
+  <div class="card">
+    <ul>
+      <li><strong>원산지 확인 서비스</strong>: 제품이 FTA 원산지 기준 충족하는지 판정</li>
+      <li>BOM(부품표) 입력 → 자동 판정 → 증명서 발급 지원</li>
+      <li>AI 에이전트가 PSR(품목별 원산지기준) 조회 및 설명</li>
+    </ul>
+  </div>
+</body>
+</html>

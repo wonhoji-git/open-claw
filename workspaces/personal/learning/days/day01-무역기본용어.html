@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1: 무역 기본 용어</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); }
+    h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--text); }
+    .meta { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--primary);
+    }
+    .card.success { border-left-color: var(--success); }
+    .card.warning { border-left-color: var(--warning); }
+    .card.danger { border-left-color: var(--danger); }
+    .card h3 { margin-top: 0; }
+    ul, ol { margin: 0.5rem 0 0.5rem 1.5rem; }
+    li { margin: 0.3rem 0; }
+    code {
+      background: #f1f5f9;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge.success { background: #dcfce7; color: var(--success); }
+    .fect-link { color: var(--primary); font-weight: 500; }
+    .highlight { background: #fef3c7; padding: 0.1rem 0.3rem; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <h1>📚 Day 1: 무역 기본 용어</h1>
+  <p class="meta">학습일: 2026-02-09 · 소요시간: 15분 · <span class="badge success">✅ 완료</span></p>
+
+  <h2>핵심 개념 4가지</h2>
+
+  <div class="card">
+    <h3>1. 수출/수입 (Export/Import)</h3>
+    <ul>
+      <li><strong>수출</strong>: 국내 → 해외로 물품 판매</li>
+      <li><strong>수입</strong>: 해외 → 국내로 물품 구매</li>
+      <li>fect 서비스는 <span class="fect-link">수출 기업</span> 대상</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>2. FOB / CIF (인코텀즈 가격조건)</h3>
+    <ul>
+      <li><strong>FOB</strong> (Free On Board): 물건이 배에 실리면 → 이후 비용/위험은 구매자</li>
+      <li><strong>CIF</strong> (Cost, Insurance, Freight): 보험+운송비 포함 → 도착항까지 판매자 책임</li>
+      <li>실무: 원산지 판정 시 <span class="highlight">FOB 가격</span> 기준으로 부가가치 계산</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>3. L/C (Letter of Credit, 신용장)</h3>
+    <ul>
+      <li>은행이 대금 지급을 보증하는 문서</li>
+      <li>수출자: 물건 보내면 돈 받을 수 있다는 보장</li>
+      <li>수입자: 물건 받으면 돈 나간다는 조건</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>4. B/L (Bill of Lading, 선하증권)</h3>
+    <ul>
+      <li>화물을 선박에 실었다는 증거 서류</li>
+      <li>소유권 증빙 → 이걸 가진 사람이 화물 수령 가능</li>
+      <li>수출 통관 시 필수 서류</li>
+    </ul>
+  </div>
+
+  <h2>fect 프로젝트 연결</h2>
+  <table>
+    <tr><th>용어</th><th>fect 적용</th></tr>
+    <tr><td>FOB 가격</td><td>원산지 확인 시 부가가치율 계산</td></tr>
+    <tr><td>B/L</td><td>통관 서비스에서 정보 처리</td></tr>
+    <tr><td>L/C</td><td>수출 기업 서류 관리</td></tr>
+  </table>
+
+  <h2>심화: CIF 가격 실무 이슈</h2>
+
+  <div class="card warning">
+    <h3>⚠️ 문제 상황</h3>
+    <ul>
+      <li>부가가치기준(RVC) 계산 시 비원산지재료의 <strong>CIF 가격</strong> 필요</li>
+      <li>현실: 수입자재/내수자재 혼용, 재고 섞임 → CIF 추적 불가</li>
+    </ul>
+  </div>
+
+  <div class="card success">
+    <h3>✅ fect 시스템 대응</h3>
+    <ul>
+      <li>FOB 기준으로 처리 (현실적 선택)</li>
+      <li>FOB > CIF이므로 보수적 계산</li>
+      <li><strong>주의</strong>: RVC가 아슬아슬하면(기준+5% 이내) 경고 필요</li>
+    </ul>
+  </div>
+
+  <h3>RVC 계산 예시</h3>
+  <pre><code>제품 FOB: 100만원
+
+수입 원재료(FOB): 60만원 → RVC = 40% ✅ 통과
+수입 원재료(CIF): 70만원 → RVC = 30% ❌ 미충족 (35% 기준)</code></pre>
+
+  <div class="card danger">
+    <h3>🚨 핵심 리스크</h3>
+    <p>FOB로 계산해서 "통과"라고 안내했는데, 검증 시 CIF로 다시 계산하면 "미충족"될 수 있음</p>
+  </div>
+</body>
+</html>

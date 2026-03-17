@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일일 학습 브리핑 - 2026.02.12</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #64ffda;
+            letter-spacing: 2px;
+        }
+        .header .date {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .header .day {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            height: 8px;
+            margin: 24px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #64ffda, #00bcd4);
+            height: 100%;
+            width: 30%;
+            border-radius: 8px;
+        }
+        .progress-text {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+        }
+        .track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .track-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .track-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 12px;
+        }
+        .track-icon.trade { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .track-icon.tech { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .track-title {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .topic-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+        .topic-content h3 {
+            color: #64ffda;
+            font-size: 1rem;
+            margin: 16px 0 8px 0;
+        }
+        .topic-content p, .topic-content li {
+            color: #bbb;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .topic-content ul {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+        .key-points {
+            background: rgba(100, 255, 218, 0.1);
+            border-left: 3px solid #64ffda;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .key-points h4 {
+            color: #64ffda;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .code-block {
+            background: #0d1117;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #666;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DAILY LEARNING BRIEFING</h1>
+            <div class="date">2026.02.12</div>
+            <div class="day">목요일 · Week 1 Day 3</div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+        <div class="progress-text">Week 1 진행률: 3/5 (60%)</div>
+
+        <div class="track">
+            <div class="track-header">
+                <div class="track-icon trade">📦</div>
+                <div class="track-title">Track 1: 무역 도메인</div>
+            </div>
+            <div class="topic-title">HS Code 체계와 분류 원칙</div>
+            <div class="topic-content">
+                <h3>HS Code란?</h3>
+                <p>HS(Harmonized System) Code는 세계관세기구(WCO)가 제정한 국제 통일 상품분류체계입니다. 전 세계 200개국 이상에서 사용하며, 관세 부과, 무역 통계, 원산지 규정 적용의 기준이 됩니다.</p>
+
+                <h3>코드 구조 (10자리 기준)</h3>
+                <div class="code-block">
+8471.30.1000
+├─ 84: 류(Chapter) - 원자로, 보일러, 기계류
+├─ 8471: 호(Heading) - 자동자료처리기계
+├─ 8471.30: 소호(Subheading) - 휴대용 자동자료처리기계
+└─ 8471.30.1000: HSK(한국) - 노트북 컴퓨터
+                </div>
+
+                <h3>분류 원칙 (통칙)</h3>
+                <ul>
+                    <li><strong>통칙 1:</strong> 부·류의 주와 호의 용어에 따라 분류</li>
+                    <li><strong>통칙 2(a):</strong> 미완성·미조립 물품도 완성품으로 분류</li>
+                    <li><strong>통칙 2(b):</strong> 혼합물·복합물은 구성 재료에 따라 분류</li>
+                    <li><strong>통칙 3:</strong> 2개 이상 호에 해당 시 → 가장 구체적인 호 우선</li>
+                    <li><strong>통칙 4:</strong> 가장 유사한 물품의 호에 분류</li>
+                    <li><strong>통칙 6:</strong> 소호 분류는 동일 수준의 소호 간 비교</li>
+                </ul>
+
+                <div class="key-points">
+                    <h4>💡 fect 프로젝트 적용 포인트</h4>
+                    <p>HS Code 자동 분류 시 통칙 적용 순서가 중요합니다. 특히 통칙 3의 "본질적 특성" 판단은 AI가 처리하기 어려운 영역으로, 전문가 검토 플로우 설계가 필요합니다.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="track">
+            <div class="track-header">
+                <div class="track-icon tech">🤖</div>
+                <div class="track-title">Track 2: AI/RAG 기술</div>
+            </div>
+            <div class="topic-title">Chunking 전략</div>
+            <div class="topic-content">
+                <h3>Chunking이란?</h3>
+                <p>긴 문서를 Vector DB에 저장하기 위해 작은 단위로 분할하는 과정입니다. Chunk 크기와 방식에 따라 검색 품질이 크게 달라집니다.</p>
+
+                <h3>주요 Chunking 방식</h3>
+                <ul>
+                    <li><strong>Fixed-size:</strong> 고정 토큰/문자 수로 분할 (가장 단순)</li>
+                    <li><strong>Recursive:</strong> 구분자 계층(단락→문장→단어) 순으로 분할</li>
+                    <li><strong>Semantic:</strong> 의미 단위로 분할 (embedding 유사도 기반)</li>
+                    <li><strong>Document-based:</strong> 마크다운 헤더, HTML 태그 등 구조 활용</li>
+                </ul>
+
+                <h3>핵심 파라미터</h3>
+                <div class="code-block">
+chunk_size: 512~1024 tokens (일반적)
+chunk_overlap: 10~20% of chunk_size
+                </div>
+
+                <h3>Overlap의 중요성</h3>
+                <p>Chunk 경계에서 문맥이 끊기는 것을 방지합니다. 너무 작으면 정보 손실, 너무 크면 중복 저장 비용 증가.</p>
+
+                <div class="key-points">
+                    <h4>💡 fect 프로젝트 적용 포인트</h4>
+                    <p>무역 문서(관세법령, FTA 협정문)는 조항 구조가 명확합니다. Document-based chunking으로 조·항·호 단위로 분할하고, 메타데이터에 법령/조항 번호를 저장하면 검색 정확도를 높일 수 있습니다.</p>
+                </div>
+
+                <h3>실습 코드 예시</h3>
+                <div class="code-block">
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200,
+    separators=["\n## ", "\n### ", "\n\n", "\n", " "]
+)
+chunks = splitter.split_text(document)
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by J.A.R.V.I.S. · Personal Learning System</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "updated": "2026-02-13T11:38:16.296717",
+  "events": [
+    {
+      "date": "2026-02-13",
+      "time": "13:30",
+      "country": "US",
+      "event": "CPI m/m",
+      "impact": 3
+    },
+    {
+      "date": "2026-02-13",
+      "time": "13:30",
+      "country": "US",
+      "event": "PPI m/m",
+      "impact": 3
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1: LLM 기초</title>
+  <style>
+    :root {
+      --primary: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); }
+    h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--text); }
+    .meta { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--primary);
+    }
+    .card h3 { margin-top: 0; }
+    ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+    li { margin: 0.3rem 0; }
+    code {
+      background: #f1f5f9;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    pre code { background: none; padding: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge.success { background: #dcfce7; color: var(--success); }
+    .highlight { background: #ede9fe; padding: 0.1rem 0.3rem; border-radius: 2px; }
+    .fect-link { color: var(--primary); font-weight: 500; }
+    .concept-box {
+      background: linear-gradient(135deg, #7c3aed11, #7c3aed05);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .concept-box p { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <h1>🤖 Day 1: LLM 기초</h1>
+  <p class="meta">학습일: 2026-02-09 · 소요시간: 15분 · <span class="badge success">✅ 완료</span></p>
+
+  <h2>LLM이란?</h2>
+  
+  <div class="concept-box">
+    <p><strong>Large Language Model</strong></p>
+    <p>대규모 텍스트로 학습한 AI 모델</p>
+  </div>
+
+  <p>핵심: <span class="highlight">다음 단어 예측</span>을 엄청나게 잘하도록 훈련됨<br>
+  → 그 결과 질문 답변, 요약, 코딩 등이 가능해짐</p>
+
+  <h2>핵심 개념 3가지</h2>
+
+  <div class="card">
+    <h3>1. 토큰 (Token)</h3>
+    <pre><code>"안녕하세요" → ["안녕", "하세요"] (2토큰)
+"Hello world" → ["Hello", " world"] (2토큰)</code></pre>
+    <ul>
+      <li>LLM은 글자가 아닌 <strong>토큰 단위</strong>로 처리</li>
+      <li>한글은 영어보다 토큰 수가 많음 (비용↑)</li>
+      <li><strong>비용/속도</strong> 모두 토큰 수에 비례</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>2. 컨텍스트 윈도우 (Context Window)</h3>
+    <pre><code>Claude: 200K 토큰
+GPT-4: 128K 토큰</code></pre>
+    <ul>
+      <li>한 번에 처리할 수 있는 <strong>최대 토큰 수</strong></li>
+      <li>대화 히스토리 + 시스템 프롬프트 + 사용자 입력 + 응답 모두 포함</li>
+      <li><strong>넘치면</strong> 오래된 내용 잘림 → 맥락 손실</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>3. 온도 (Temperature)</h3>
+    <pre><code>temperature = 0.0 → 항상 같은 답 (결정적)
+temperature = 1.0 → 다양한 답 (창의적)</code></pre>
+    <ul>
+      <li><strong>낮은 온도</strong>: 사실 기반, 정확성 필요할 때</li>
+      <li><strong>높은 온도</strong>: 창작, 브레인스토밍</li>
+    </ul>
+  </div>
+
+  <h2>fect 프로젝트 연결</h2>
+  <table>
+    <tr><th>개념</th><th>fect 적용</th></tr>
+    <tr><td>토큰</td><td>무역 문서가 길면 비용↑, 청킹 필요</td></tr>
+    <tr><td>컨텍스트</td><td>FTA 규정 전체를 넣을 수 없음 → <span class="fect-link">RAG 필요</span></td></tr>
+    <tr><td>온도</td><td>원산지 판정은 <strong>낮은 온도</strong> (정확성 우선)</td></tr>
+  </table>
+
+  <h2>핵심 요약</h2>
+  <div class="card">
+    <ul>
+      <li>📊 <strong>토큰</strong> = 처리 단위 = 비용/속도 결정</li>
+      <li>📏 <strong>컨텍스트</strong> = 한 번에 볼 수 있는 양 → 넘치면 잘림</li>
+      <li>🌡️ <strong>온도</strong> = 답변 다양성 → fect는 낮게</li>
+    </ul>
+  </div>
+</body>
+</html>

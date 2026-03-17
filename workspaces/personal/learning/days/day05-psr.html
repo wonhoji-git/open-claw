@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5 - PSR (품목별 원산지결정기준)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #e4e4e4; min-height: 100vh; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #4fc3f7; margin-bottom: 10px; font-size: 1.8rem; }
+        .subtitle { color: #81c784; margin-bottom: 30px; font-size: 1rem; }
+        .card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #4fc3f7; }
+        .card h2 { color: #ffd54f; margin-bottom: 15px; font-size: 1.2rem; }
+        .card h3 { color: #81c784; margin: 15px 0 10px; font-size: 1rem; }
+        .card p, .card li { line-height: 1.7; margin-bottom: 8px; }
+        .card ul { padding-left: 20px; }
+        .highlight { background: rgba(79, 195, 247, 0.2); padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .example { background: rgba(255, 213, 79, 0.1); padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 3px solid #ffd54f; }
+        code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+        .criteria-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .criteria-table th, .criteria-table td { padding: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+        .criteria-table th { background: rgba(79, 195, 247, 0.2); color: #4fc3f7; }
+        .tag { display: inline-block; background: #4fc3f7; color: #1a1a2e; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-right: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Day 5: PSR (품목별 원산지결정기준)</h1>
+        <p class="subtitle">무역 도메인 | Product Specific Rules</p>
+
+        <div class="card">
+            <h2>PSR이란?</h2>
+            <p><strong>PSR (Product Specific Rules)</strong>은 HS Code별로 정해진 원산지 결정 기준입니다. FTA 협정마다 품목별로 어떤 기준을 충족해야 원산지를 인정받는지 세부적으로 규정합니다.</p>
+            <div class="highlight">
+                <p><strong>핵심 포인트:</strong> 같은 제품이라도 FTA 협정마다 PSR이 다를 수 있습니다. 한-미 FTA와 한-EU FTA의 동일 품목 PSR이 다른 경우가 많습니다.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>원산지 결정 기준의 3가지 유형</h2>
+            
+            <h3>1. 세번변경기준 (CTC: Change in Tariff Classification)</h3>
+            <p>비원산지 재료의 HS Code가 최종 제품의 HS Code와 다르면 원산지 인정</p>
+            <table class="criteria-table">
+                <tr><th>기준</th><th>설명</th><th>엄격도</th></tr>
+                <tr><td>CC (Chapter Change)</td><td>류(2단위) 변경</td><td>가장 엄격</td></tr>
+                <tr><td>CTH (Heading Change)</td><td>호(4단위) 변경</td><td>중간</td></tr>
+                <tr><td>CTSH (Subheading Change)</td><td>소호(6단위) 변경</td><td>완화</td></tr>
+            </table>
+            <div class="example">
+                <p><strong>예시:</strong> 원단(5208)으로 셔츠(6205) 제조 시, 류가 52→62로 변경되어 CC 기준 충족</p>
+            </div>
+
+            <h3>2. 부가가치기준 (RVC: Regional Value Content)</h3>
+            <p>역내 부가가치가 일정 비율 이상이면 원산지 인정</p>
+            <div class="highlight">
+                <p><strong>공제법:</strong> RVC = (제품가격 - 비원산지 재료비) / 제품가격 × 100</p>
+                <p><strong>집적법:</strong> RVC = (원산지 재료비 + 직접노무비 + 직접경비 + 이윤) / 제품가격 × 100</p>
+            </div>
+            <div class="example">
+                <p><strong>예시:</strong> 한-미 FTA 자동차 - RVC 35% 이상 + 부품 세번변경 충족 필요</p>
+            </div>
+
+            <h3>3. 가공공정기준 (Specific Process)</h3>
+            <p>특정 제조/가공 공정을 역내에서 수행하면 원산지 인정</p>
+            <div class="example">
+                <p><strong>예시:</strong> 섬유제품 - "재단 및 봉제가 역내에서 이루어질 것"</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>PSR 실무 적용 순서</h2>
+            <ul>
+                <li><strong>Step 1:</strong> 제품의 HS Code 확인 (6단위)</li>
+                <li><strong>Step 2:</strong> 적용할 FTA 협정 선택</li>
+                <li><strong>Step 3:</strong> 해당 협정의 PSR 조회 (부속서)</li>
+                <li><strong>Step 4:</strong> 원재료별 원산지 및 HS Code 파악</li>
+                <li><strong>Step 5:</strong> PSR 충족 여부 검토</li>
+            </ul>
+            <div class="highlight">
+                <p><strong>참고 사이트:</strong> 관세청 FTA 포털 (fta.customs.go.kr)에서 PSR 조회 가능</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>fect 프로젝트 연관성</h2>
+            <p>원산지확인서 발급 시 PSR 충족 여부가 핵심 판단 기준입니다.</p>
+            <ul>
+                <li>BOM(자재명세서)의 원재료별 HS Code 매핑</li>
+                <li>세번변경 자동 검증 로직</li>
+                <li>RVC 계산 자동화</li>
+                <li>FTA 협정별 PSR 데이터베이스 구축</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>핵심 요약</h2>
+            <ul>
+                <li><span class="tag">PSR</span> HS Code별 원산지 결정 기준</li>
+                <li><span class="tag">CTC</span> 세번변경기준 (CC > CTH > CTSH)</li>
+                <li><span class="tag">RVC</span> 부가가치기준 (공제법/집적법)</li>
+                <li><span class="tag">SP</span> 가공공정기준</li>
+                <li><span class="tag">실무</span> FTA 협정마다 PSR이 다름</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

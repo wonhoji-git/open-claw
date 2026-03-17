@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 8 학습 브리핑 - 2026.03.09</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: #e4e4e4; min-height: 100vh; padding: 20px; }
+        .container { max-width: 700px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; padding: 25px; background: rgba(255,255,255,0.05); border-radius: 16px; border: 1px solid rgba(79, 195, 247, 0.2); }
+        .header h1 { color: #ffd54f; font-size: 1.5rem; margin-bottom: 5px; }
+        .header .date { color: #81c784; font-size: 1.1rem; }
+        .header .week { color: #4fc3f7; font-size: 0.9rem; margin-top: 5px; }
+        
+        .progress-mini { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; }
+        .progress-bar { background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; width: 200px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(90deg, #4fc3f7, #81c784); height: 100%; border-radius: 10px; }
+        .progress-text { color: #81c784; font-size: 0.85rem; }
+        
+        .section { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .section h2 { color: #4fc3f7; font-size: 1.1rem; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .section h2::before { content: ''; width: 4px; height: 20px; background: #4fc3f7; border-radius: 2px; }
+        .section.ai h2::before { background: #ba68c8; }
+        .section.ai h2 { color: #ba68c8; }
+        
+        .topic-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .tag { font-size: 0.7rem; padding: 4px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .tag.trade { background: rgba(79, 195, 247, 0.2); color: #4fc3f7; }
+        .tag.ai { background: rgba(186, 104, 200, 0.2); color: #ba68c8; }
+        
+        .concept { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 15px; margin-bottom: 15px; border-left: 3px solid #4fc3f7; }
+        .concept.ai { border-left-color: #ba68c8; }
+        .concept h3 { color: #ffd54f; font-size: 1rem; margin-bottom: 10px; }
+        .concept p { font-size: 0.9rem; line-height: 1.7; color: #ccc; }
+        .concept ul { padding-left: 20px; margin-top: 10px; }
+        .concept li { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.6; }
+        
+        .highlight-box { background: linear-gradient(135deg, rgba(255, 213, 79, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%); border: 1px solid rgba(255, 213, 79, 0.2); border-radius: 10px; padding: 15px; margin: 15px 0; }
+        .highlight-box h4 { color: #ffd54f; font-size: 0.95rem; margin-bottom: 10px; }
+        .highlight-box p, .highlight-box li { font-size: 0.9rem; }
+        
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; }
+        .comparison-item { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; }
+        .comparison-item h4 { color: #4fc3f7; font-size: 0.9rem; margin-bottom: 8px; }
+        .comparison-item.right h4 { color: #81c784; }
+        .comparison-item p { font-size: 0.85rem; color: #aaa; }
+        
+        .key-terms { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+        .term { background: rgba(79, 195, 247, 0.2); color: #4fc3f7; padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; }
+        .term.ai { background: rgba(186, 104, 200, 0.2); color: #ba68c8; }
+        
+        .fect-connection { background: linear-gradient(135deg, rgba(129, 199, 132, 0.1) 0%, rgba(79, 195, 247, 0.1) 100%); border: 1px solid rgba(129, 199, 132, 0.3); border-radius: 12px; padding: 20px; margin-top: 20px; }
+        .fect-connection h2 { color: #81c784; margin-bottom: 15px; }
+        .fect-connection li { margin-bottom: 10px; font-size: 0.9rem; }
+        
+        .quiz { background: rgba(255, 152, 0, 0.1); border: 1px solid rgba(255, 152, 0, 0.2); border-radius: 12px; padding: 20px; margin: 20px 0; }
+        .quiz h3 { color: #ffb74d; margin-bottom: 15px; }
+        .quiz-item { margin-bottom: 12px; }
+        .quiz-q { color: #fff; font-size: 0.9rem; }
+        
+        .tomorrow { background: rgba(79, 195, 247, 0.1); border: 1px solid rgba(79, 195, 247, 0.2); border-radius: 12px; padding: 20px; }
+        .tomorrow h3 { color: #4fc3f7; margin-bottom: 10px; }
+        .tomorrow p { font-size: 0.9rem; color: #aaa; }
+        
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 0.8rem; }
+        
+        @media (max-width: 600px) { 
+            .comparison { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Day 8 학습 브리핑</h1>
+            <div class="date">2026년 3월 9일 월요일</div>
+            <div class="week">Week 2 시작 - 핵심 기술</div>
+            <div class="progress-mini">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 29%;"></div>
+                </div>
+                <span class="progress-text">8/28일 (29%)</span>
+            </div>
+        </div>
+
+        <!-- 무역 도메인 섹션 -->
+        <div class="section">
+            <h2>원산지 결정기준</h2>
+            <div class="topic-header">
+                <span class="tag trade">무역 도메인</span>
+            </div>
+            
+            <div class="concept">
+                <h3>원산지 결정기준이란?</h3>
+                <p>물품이 어느 나라에서 "생산"되었는지 판정하는 기준입니다. 단순 조립이나 포장만으로는 원산지가 변경되지 않습니다.</p>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item">
+                    <h4>완전생산기준</h4>
+                    <p>한 국가에서 100% 생산된 물품에 적용. 광산물, 농산물, 수산물 등 원재료 자체가 해당국 원산지인 경우.</p>
+                </div>
+                <div class="comparison-item right">
+                    <h4>실질변형기준</h4>
+                    <p>2개국 이상에서 생산된 물품에 적용. 본질적 특성을 부여하는 "실질적 변형"이 일어난 국가가 원산지.</p>
+                </div>
+            </div>
+
+            <div class="concept">
+                <h3>실질변형기준의 세부 유형</h3>
+                <ul>
+                    <li><strong>세번변경기준 (CTC):</strong> HS코드가 변경되면 실질변형으로 인정
+                        <br><span style="color:#81c784">• CC(류변경), CTH(호변경), CTSH(소호변경)</span></li>
+                    <li><strong>부가가치기준 (RVC):</strong> 일정 비율 이상의 부가가치가 창출되면 인정
+                        <br><span style="color:#81c784">• 집적법(Build-up), 공제법(Build-down)</span></li>
+                    <li><strong>가공공정기준:</strong> 특정 제조·가공 공정을 수행하면 인정
+                        <br><span style="color:#81c784">• 화학반응, 정제, 혼합 등 특정 공정 지정</span></li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h4>💡 핵심 포인트</h4>
+                <ul style="padding-left: 20px;">
+                    <li>품목마다 적용 기준이 다름 → PSR 확인 필수</li>
+                    <li>단순 작업(포장, 라벨링)은 실질변형 불인정</li>
+                    <li>FTA마다 동일 품목도 기준이 다를 수 있음</li>
+                </ul>
+            </div>
+
+            <div class="key-terms">
+                <span class="term">완전생산</span>
+                <span class="term">실질변형</span>
+                <span class="term">CTC</span>
+                <span class="term">RVC</span>
+                <span class="term">가공공정</span>
+            </div>
+        </div>
+
+        <!-- AI 기술 섹션 -->
+        <div class="section ai">
+            <h2>RAG 아키텍처</h2>
+            <div class="topic-header">
+                <span class="tag ai">AI 기술</span>
+            </div>
+            
+            <div class="concept ai">
+                <h3>RAG란? (Retrieval-Augmented Generation)</h3>
+                <p>LLM에 외부 지식을 "검색"해서 제공하는 기술입니다. 학습 데이터에 없는 최신 정보나 전문 지식을 활용할 수 있게 해줍니다.</p>
+            </div>
+
+            <div class="concept ai">
+                <h3>RAG가 필요한 이유</h3>
+                <ul>
+                    <li><strong>환각(Hallucination) 방지:</strong> 모르는 건 모른다고 말하는 대신, 실제 문서를 참조</li>
+                    <li><strong>최신 정보 반영:</strong> 학습 데이터 이후의 정보도 검색해서 활용</li>
+                    <li><strong>전문 도메인 지식:</strong> 특정 분야(무역, 법률 등)의 정확한 정보 제공</li>
+                    <li><strong>출처 제공:</strong> "어디서 이 정보를 가져왔는지" 근거 제시 가능</li>
+                </ul>
+            </div>
+
+            <div class="concept ai">
+                <h3>기본 RAG 파이프라인</h3>
+                <ul>
+                    <li><strong>1. 인덱싱:</strong> 문서 → 청킹 → 임베딩 → 벡터DB 저장</li>
+                    <li><strong>2. 검색:</strong> 사용자 질문 임베딩 → 유사 문서 검색</li>
+                    <li><strong>3. 생성:</strong> 검색된 문서 + 질문 → LLM → 답변</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h4>💡 핵심 포인트</h4>
+                <ul style="padding-left: 20px;">
+                    <li>검색 품질 = RAG 품질 (Garbage In, Garbage Out)</li>
+                    <li>청킹 전략이 검색 성능에 큰 영향</li>
+                    <li>프롬프트에 컨텍스트를 어떻게 넣느냐도 중요</li>
+                </ul>
+            </div>
+
+            <div class="key-terms">
+                <span class="term ai">RAG</span>
+                <span class="term ai">검색증강생성</span>
+                <span class="term ai">인덱싱</span>
+                <span class="term ai">파이프라인</span>
+                <span class="term ai">환각방지</span>
+            </div>
+        </div>
+
+        <!-- fect 연계 -->
+        <div class="fect-connection">
+            <h2>🔗 fect 프로젝트 연계</h2>
+            <ul>
+                <li><strong>원산지 판정 시스템:</strong> 완전생산/실질변형 분기 로직 설계에 활용</li>
+                <li><strong>FTA 규정 RAG:</strong> 각 협정별 PSR 규정을 검색해서 정확한 기준 제시</li>
+                <li><strong>판정 근거 제공:</strong> "이 기준을 적용한 이유"를 문서 출처와 함께 설명</li>
+            </ul>
+        </div>
+
+        <!-- 복습 퀴즈 -->
+        <div class="quiz">
+            <h3>🧠 오늘의 복습 질문</h3>
+            <div class="quiz-item">
+                <div class="quiz-q">1. 100% 국내에서 재배한 사과의 원산지 결정기준은?</div>
+            </div>
+            <div class="quiz-item">
+                <div class="quiz-q">2. RAG에서 "검색 품질이 중요하다"고 하는 이유는?</div>
+            </div>
+            <div class="quiz-item">
+                <div class="quiz-q">3. HS코드가 변경되면 원산지가 바뀌는 기준의 이름은?</div>
+            </div>
+        </div>
+
+        <!-- 내일 예고 -->
+        <div class="tomorrow">
+            <h3>📅 내일 학습 예고 (Day 9)</h3>
+            <p><strong>무역:</strong> 세번변경기준 심화 (CC, CTH, CTSH 차이)</p>
+            <p><strong>AI:</strong> 임베딩과 벡터DB - 유사도 검색 원리</p>
+        </div>
+
+        <div class="footer">
+            J.A.R.V.I.S. Daily Learning Briefing<br>
+            Generated: 2026-03-09 07:00 KST
+        </div>
+    </div>
+</body>
+</html>

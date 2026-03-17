@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 브리핑 | 2026-02-14</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #eee; min-height: 100vh; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+        .header h1 { font-size: 1.5em; color: #00d4ff; margin-bottom: 8px; }
+        .header .date { color: #888; font-size: 0.9em; }
+        .header .week-badge { display: inline-block; background: #00d4ff; color: #1a1a2e; padding: 4px 12px; border-radius: 20px; font-size: 0.8em; font-weight: 600; margin-top: 10px; }
+        .track { background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; margin-bottom: 20px; border-left: 4px solid; }
+        .track.trade { border-color: #ff6b6b; }
+        .track.ai { border-color: #4ecdc4; }
+        .track h2 { font-size: 1.1em; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+        .track.trade h2 { color: #ff6b6b; }
+        .track.ai h2 { color: #4ecdc4; }
+        .topic { background: rgba(255,255,255,0.08); padding: 16px; border-radius: 12px; margin-bottom: 12px; }
+        .topic h3 { font-size: 1em; margin-bottom: 8px; color: #fff; }
+        .topic p { color: #aaa; font-size: 0.9em; line-height: 1.6; }
+        .topic ul { margin: 10px 0 0 20px; color: #aaa; font-size: 0.9em; }
+        .topic li { margin: 6px 0; }
+        .progress { margin-top: 30px; background: rgba(255,255,255,0.05); border-radius: 16px; padding: 24px; }
+        .progress h2 { color: #ffd93d; font-size: 1.1em; margin-bottom: 16px; }
+        .progress-bar { background: rgba(255,255,255,0.1); border-radius: 10px; height: 12px; overflow: hidden; margin: 10px 0; }
+        .progress-fill { height: 100%; border-radius: 10px; transition: width 0.5s; }
+        .progress-fill.trade { background: linear-gradient(90deg, #ff6b6b, #ff8e8e); width: 80%; }
+        .progress-fill.ai { background: linear-gradient(90deg, #4ecdc4, #6ee7df); width: 80%; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.85em; color: #888; }
+        .tip { margin-top: 20px; padding: 16px; background: rgba(255, 217, 61, 0.1); border-radius: 12px; border: 1px solid rgba(255, 217, 61, 0.3); }
+        .tip p { color: #ffd93d; font-size: 0.9em; }
+        .footer { text-align: center; margin-top: 30px; color: #555; font-size: 0.8em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 일일 학습 브리핑</h1>
+            <div class="date">2026년 2월 14일 금요일</div>
+            <span class="week-badge">Week 1 마지막 날</span>
+        </div>
+
+        <div class="track trade">
+            <h2>🚢 무역 도메인</h2>
+            <div class="topic">
+                <h3>오늘의 주제: 주간 복습 및 실습</h3>
+                <p>Week 1에서 학습한 무역 기초 개념을 정리하고 실습합니다.</p>
+                <ul>
+                    <li><strong>무역 프로세스 전체 흐름</strong> - 수출입 절차 복습</li>
+                    <li><strong>원산지 결정 기준</strong> - 세번변경, 부가가치, 가공공정 기준 정리</li>
+                    <li><strong>HS Code 체계</strong> - 6단위/10단위 분류 연습</li>
+                    <li><strong>FTA 원산지 증명</strong> - 증명서 종류 및 발급 절차</li>
+                </ul>
+            </div>
+            <div class="topic">
+                <h3>💡 실습 과제</h3>
+                <p>실제 품목 하나를 선정해 HS Code를 찾고, 한-EU FTA 원산지 기준 충족 여부를 판단해보세요.</p>
+            </div>
+        </div>
+
+        <div class="track ai">
+            <h2>🤖 AI/RAG 기술</h2>
+            <div class="topic">
+                <h3>오늘의 주제: 간단한 RAG 파이프라인 구현</h3>
+                <p>Week 1에서 배운 개념을 바탕으로 직접 RAG 시스템을 구현합니다.</p>
+                <ul>
+                    <li><strong>Step 1</strong> - 문서 로딩 및 청킹 (Recursive Text Splitter)</li>
+                    <li><strong>Step 2</strong> - Embedding 생성 (OpenAI or Local)</li>
+                    <li><strong>Step 3</strong> - Vector Store 저장 (Chroma, Pinecone 등)</li>
+                    <li><strong>Step 4</strong> - Retriever + LLM 체인 구성</li>
+                </ul>
+            </div>
+            <div class="topic">
+                <h3>💡 실습 과제</h3>
+                <p>fect 프로젝트 관련 문서 3-5개를 활용해 미니 RAG 시스템을 만들어보세요. LangChain 또는 LlamaIndex 활용 권장.</p>
+            </div>
+        </div>
+
+        <div class="progress">
+            <h2>📊 Week 1 진행률</h2>
+            <div class="progress-label">
+                <span>무역 도메인</span>
+                <span>4/5 완료 (80%)</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill trade"></div>
+            </div>
+            <div class="progress-label">
+                <span>AI/RAG 기술</span>
+                <span>4/5 완료 (80%)</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill ai"></div>
+            </div>
+            
+            <div class="tip">
+                <p>🎯 <strong>Week 1 마무리 팁:</strong> 오늘 복습과 실습을 완료하면 Week 1이 100% 달성됩니다. 주말 동안 부족한 부분을 보완하고, 월요일부터 시작되는 Week 2(EPE 정산 / 고급 RAG)를 준비하세요.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            Generated by J.A.R.V.I.S. | Personal Learning System
+        </div>
+    </div>
+</body>
+</html>

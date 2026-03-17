@@ -1,0 +1,35 @@
+{
+  "primary": {
+    "50": "#FFF9E6",
+    "100": "#FFECB3",
+    "500": "#FFB347",
+    "700": "#FF9800",
+    "900": "#E65100"
+  },
+  "secondary": {
+    "50": "#E3F2FD",
+    "100": "#BBDEFB",
+    "500": "#90CAF9",
+    "700": "#42A5F5",
+    "900": "#1565C0"
+  },
+  "accent": {
+    "500": "#8D6E63"
+  },
+  "background": {
+    "white": "#FFFFFF",
+    "light": "#F5F5F5",
+    "gray": "#E0E0E0"
+  },
+  "text": {
+    "dark": "#212121",
+    "medium": "#757575",
+    "light": "#BDBDBD"
+  },
+  "semantic": {
+    "success": "#4CAF50",
+    "warning": "#FF9800",
+    "error": "#F44336",
+    "info": "#2196F3"
+  }
+}

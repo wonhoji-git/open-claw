@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학습 브리핑 - 2026.03.07</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); color: #e4e4e4; min-height: 100vh; padding: 20px; }
+        .container { max-width: 700px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 16px; }
+        .header h1 { color: #ffd54f; font-size: 1.5rem; margin-bottom: 5px; }
+        .header .date { color: #81c784; font-size: 1.1rem; }
+        .header .day { color: #4fc3f7; font-size: 0.9rem; margin-top: 5px; }
+        
+        .status-card { background: rgba(255,87,34,0.15); border: 1px solid rgba(255,87,34,0.3); border-radius: 12px; padding: 15px; margin-bottom: 20px; }
+        .status-card h2 { color: #ff7043; font-size: 1rem; margin-bottom: 10px; }
+        .status-card p { font-size: 0.95rem; }
+        
+        .section { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .section h2 { color: #4fc3f7; font-size: 1.1rem; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .section h3 { color: #ffd54f; font-size: 1rem; margin: 15px 0 10px; }
+        
+        .progress { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .progress-item { background: rgba(255,255,255,0.08); padding: 10px 15px; border-radius: 8px; flex: 1; min-width: 120px; }
+        .progress-item .label { color: #81c784; font-size: 0.8rem; }
+        .progress-item .value { color: #fff; font-size: 1.2rem; font-weight: bold; margin-top: 5px; }
+        
+        .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .topic { background: rgba(255,255,255,0.03); border-radius: 8px; padding: 15px; border-left: 3px solid; }
+        .topic.trade { border-color: #4fc3f7; }
+        .topic.ai { border-color: #ba68c8; }
+        .topic .tag { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .topic .title { font-size: 1rem; color: #fff; margin: 8px 0; }
+        .topic .desc { font-size: 0.85rem; color: #aaa; }
+        
+        .key-points { margin: 15px 0; }
+        .key-points li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+        .key-points li:last-child { border-bottom: none; }
+        
+        .next-steps { background: rgba(129, 199, 132, 0.1); border: 1px solid rgba(129, 199, 132, 0.2); border-radius: 12px; padding: 20px; }
+        .next-steps h2 { color: #81c784; margin-bottom: 15px; }
+        .next-steps ul { padding-left: 20px; }
+        .next-steps li { margin-bottom: 8px; }
+        
+        .footer { text-align: center; margin-top: 30px; color: #666; font-size: 0.8rem; }
+        
+        @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 학습 브리핑</h1>
+            <div class="date">2026년 3월 7일 토요일</div>
+            <div class="day">Day 5 - 무역/AI 병행 학습</div>
+        </div>
+
+        <div class="status-card">
+            <h2>⚠️ 학습 현황 알림</h2>
+            <p>마지막 학습일(3월 1일) 이후 <strong>6일 공백</strong>이 발생했습니다. 오늘 Day 5 학습 자료를 준비해두었습니다.</p>
+        </div>
+
+        <div class="section">
+            <h2>학습 진행률</h2>
+            <div class="progress">
+                <div class="progress-item">
+                    <div class="label">완료</div>
+                    <div class="value">Day 1-4</div>
+                </div>
+                <div class="progress-item">
+                    <div class="label">오늘</div>
+                    <div class="value">Day 5</div>
+                </div>
+                <div class="progress-item">
+                    <div class="label">시작일</div>
+                    <div class="value">2/8</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>오늘의 학습 주제</h2>
+            <div class="topic-grid">
+                <div class="topic trade">
+                    <div class="tag">무역 도메인</div>
+                    <div class="title">PSR (품목별 원산지결정기준)</div>
+                    <div class="desc">세번변경기준(CTC), 부가가치기준(RVC), 가공공정기준 이해</div>
+                </div>
+                <div class="topic ai">
+                    <div class="tag">AI/RAG 기술</div>
+                    <div class="title">청킹 전략과 임베딩 모델</div>
+                    <div class="desc">고정/의미/재귀적 청킹, 임베딩 모델 선택 기준</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Day 5 핵심 키워드</h2>
+            
+            <h3>무역 - PSR</h3>
+            <ul class="key-points">
+                <li><strong>CTC (세번변경기준)</strong>: CC > CTH > CTSH 순으로 엄격</li>
+                <li><strong>RVC (부가가치기준)</strong>: 공제법/집적법으로 계산</li>
+                <li><strong>FTA별 PSR 상이</strong>: 같은 품목도 협정마다 기준 다름</li>
+            </ul>
+            
+            <h3>AI - 청킹 & 임베딩</h3>
+            <ul class="key-points">
+                <li><strong>청킹</strong>: 의미 단위 보존이 검색 품질의 핵심</li>
+                <li><strong>재귀적 청킹</strong>: LangChain 기본, 범용적 활용</li>
+                <li><strong>임베딩 모델</strong>: 한국어는 다국어 모델 선택 필수</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>fect 프로젝트 연결점</h2>
+            <ul class="key-points">
+                <li>BOM 원재료별 HS Code 매핑 및 세번변경 자동 검증</li>
+                <li>RVC 계산 자동화 로직 설계</li>
+                <li>FTA 협정문/HS 해설서의 청킹 전략 수립</li>
+                <li>한국어 무역 용어 임베딩 모델 선정</li>
+            </ul>
+        </div>
+
+        <div class="next-steps">
+            <h2>다음 학습 예정 (Day 6)</h2>
+            <ul>
+                <li><strong>무역:</strong> 누적기준과 최소기준 (De Minimis)</li>
+                <li><strong>AI:</strong> 벡터 DB 선택과 하이브리드 검색</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            J.A.R.V.I.S. Daily Learning Briefing<br>
+            Generated: 2026-03-07 01:01 KST
+        </div>
+    </div>
+</body>
+</html>

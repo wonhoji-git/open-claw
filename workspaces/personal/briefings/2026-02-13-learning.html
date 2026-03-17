@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일일 학습 브리핑 - 2026.02.13</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 1.5em; color: #64b5f6; margin-bottom: 8px; }
+        .header .date { color: #888; font-size: 0.9em; }
+        .header .day { 
+            display: inline-block;
+            background: #e94560;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-top: 10px;
+        }
+        .track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+        .track.trade { border-left-color: #4caf50; }
+        .track.tech { border-left-color: #2196f3; }
+        .track-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .track-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+        .track.trade .track-icon { background: rgba(76,175,80,0.2); }
+        .track.tech .track-icon { background: rgba(33,150,243,0.2); }
+        .track-title { font-size: 0.85em; color: #888; }
+        .track-topic { font-size: 1.3em; font-weight: 600; margin-top: 4px; }
+        .content { margin-top: 20px; }
+        .content h3 { 
+            color: #aaa; 
+            font-size: 0.75em; 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        .content ul { list-style: none; }
+        .content li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-left: 20px;
+            position: relative;
+        }
+        .content li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #666;
+        }
+        .content li:last-child { border-bottom: none; }
+        .progress-section {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: 20px;
+        }
+        .progress-section h2 {
+            font-size: 1em;
+            color: #888;
+            margin-bottom: 16px;
+        }
+        .progress-bar {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        .progress-fill.trade { background: linear-gradient(90deg, #4caf50, #81c784); width: 80%; }
+        .progress-fill.tech { background: linear-gradient(90deg, #2196f3, #64b5f6); width: 80%; }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 16px;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #555;
+            font-size: 0.8em;
+        }
+        .tip {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        .tip-title { color: #e94560; font-weight: 600; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Daily Learning Brief</h1>
+            <div class="date">2026년 2월 13일</div>
+            <span class="day">Week 1 · Day 4</span>
+        </div>
+
+        <div class="track trade">
+            <div class="track-header">
+                <div class="track-icon">🌐</div>
+                <div>
+                    <div class="track-title">무역 도메인</div>
+                    <div class="track-topic">FTA 원산지 증명 제도</div>
+                </div>
+            </div>
+            <div class="content">
+                <h3>학습 포인트</h3>
+                <ul>
+                    <li><strong>FTA 원산지 증명 유형</strong>: 기관발급 vs 자율발급(인증수출자)</li>
+                    <li><strong>원산지 증명서 종류</strong>: C/O, 원산지신고서, 인보이스 기재</li>
+                    <li><strong>인증수출자 제도</strong>: 업체별/품목별 인증 차이점</li>
+                    <li><strong>FTA별 증명 방식</strong>: 한-미, 한-EU, RCEP 등 협정별 특징</li>
+                    <li><strong>원산지 검증</strong>: 사전/사후 검증 절차와 대응 방법</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="track tech">
+            <div class="track-header">
+                <div class="track-icon">🤖</div>
+                <div>
+                    <div class="track-title">AI/RAG 기술</div>
+                    <div class="track-topic">Retrieval 최적화</div>
+                </div>
+            </div>
+            <div class="content">
+                <h3>학습 포인트</h3>
+                <ul>
+                    <li><strong>Retrieval 성능 지표</strong>: Precision, Recall, MRR, NDCG</li>
+                    <li><strong>Similarity Search 튜닝</strong>: top_k, threshold, MMR 다양성 조절</li>
+                    <li><strong>Query Preprocessing</strong>: 쿼리 확장, 동의어 처리, 오타 교정</li>
+                    <li><strong>Metadata Filtering</strong>: 메타데이터 기반 사전 필터링 전략</li>
+                    <li><strong>Hybrid Search</strong>: Dense + Sparse retrieval 조합 기초</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>📊 Week 1 진행률</h2>
+            <div class="progress-label">
+                <span>무역 도메인</span>
+                <span>4/5 완료</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill trade"></div>
+            </div>
+            <div class="progress-label">
+                <span>AI/RAG 기술</span>
+                <span>4/5 완료</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill tech"></div>
+            </div>
+        </div>
+
+        <div class="tip">
+            <div class="tip-title">💡 오늘의 연결점</div>
+            fect 프로젝트에서 FTA 원산지 증명 문서를 RAG로 검색할 때, 협정명이나 증명 유형별로 <strong>메타데이터 필터링</strong>을 적용하면 검색 정확도를 크게 높일 수 있습니다.
+        </div>
+
+        <div class="footer">
+            J.A.R.V.I.S. · Personal AI Butler<br>
+            "오늘도 한 걸음 전진입니다, 선생님."
+        </div>
+    </div>
+</body>
+</html>

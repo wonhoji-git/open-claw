@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>학습 대시보드 - 무역 도메인 + AI 전문가</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #3b82f6;
+      --ai: #7c3aed;
+      --success: #16a34a;
+      --warning: #d97706;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--ai));
+      padding: 2rem 1rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    header h1 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      margin-bottom: 0.5rem;
+    }
+    header p { color: rgba(255,255,255,0.9); }
+    
+    /* Stats Grid */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-card .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-light);
+    }
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .stat-card.streak .number { color: #f97316; }
+    
+    /* Progress Bar */
+    .progress-section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .progress-bar {
+      height: 12px;
+      background: var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--ai));
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+    
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 0.5rem 1rem;
+      background: var(--card-bg);
+      border: none;
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      background: var(--primary);
+      color: white;
+    }
+    .tab.ai.active { background: var(--ai); }
+    
+    /* Day Cards */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .day-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      border-left: 4px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .day-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .day-card.completed { border-left-color: var(--success); }
+    .day-card.trade { border-left-color: var(--primary); }
+    .day-card.ai { border-left-color: var(--ai); }
+    .day-card.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .day-card .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .day-card .day-num {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .day-card .badge {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--border);
+    }
+    .day-card .badge.done { background: #166534; color: #86efac; }
+    .day-card .badge.trade { background: #1e3a5f; color: #60a5fa; }
+    .day-card .badge.ai { background: #4c1d95; color: #c4b5fd; }
+    .day-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .day-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    /* Week Divider */
+    .week-divider {
+      grid-column: 1 / -1;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      margin: 0.5rem 0;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 480px) {
+      .container { padding: 0.75rem; }
+      header { padding: 1.5rem 1rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-card { padding: 1rem; }
+      .stat-card .number { font-size: 1.5rem; }
+      .days-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🚀 무역 도메인 + AI 전문가</h1>
+    <p>fect 프로젝트를 위한 학습 여정</p>
+  </header>
+
+  <div class="container">
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card streak">
+        <div class="number">1 🔥</div>
+        <div class="label">연속 학습일</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">1</div>
+        <div class="label">완료한 일차</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">28</div>
+        <div class="label">전체 일차</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">3.5%</div>
+        <div class="label">진행률</div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Phase 1: 기초 다지기</span>
+        <span>1 / 28</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 3.5%"></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="filterDays('all')">전체</button>
+      <button class="tab" onclick="filterDays('trade')">무역 도메인</button>
+      <button class="tab ai" onclick="filterDays('ai')">AI 기술</button>
+      <button class="tab" onclick="filterDays('completed')">완료</button>
+    </div>
+
+    <!-- Days Grid -->
+    <div class="days-grid" id="daysGrid">
+      <div class="week-divider">📅 Week 1</div>
+      
+      <a href="days/day01-무역기본용어.html" class="day-card completed trade">
+        <div class="day-header">
+          <span class="day-num">Day 1</span>
+          <span class="badge done">✅ 완료</span>
+        </div>
+        <h3>무역 기본 용어</h3>
+        <p>FOB/CIF, L/C, B/L + 실무 심화</p>
+      </a>
+
+      <a href="days/day01-llm기초.html" class="day-card completed ai">
+        <div class="day-header">
+          <span class="day-num">Day 1</span>
+          <span class="badge done">✅ 완료</span>
+        </div>
+        <h3>LLM 기초</h3>
+        <p>토큰, 컨텍스트 윈도우, 온도</p>
+      </a>
+
+      <div class="day-card trade locked">
+        <div class="day-header">
+          <span class="day-num">Day 2</span>
+          <span class="badge trade">무역</span>
+        </div>
+        <h3>HS코드 개념</h3>
+        <p>6단위/10단위, 분류 체계</p>
+      </div>
+
+      <div class="day-card ai locked">
+        <div class="day-header">
+          <span class="day-num">Day 2</span>
+          <span class="badge ai">AI</span>
+        </div>
+        <h3>프롬프트 기초</h3>
+        <p>역할/맥락/지시, 구조화</p>
+      </div>
+
+      <div class="day-card trade locked">
+        <div class="day-header">
+          <span class="day-num">Day 3</span>
+          <span class="badge trade">무역</span>
+        </div>
+        <h3>원산지란?</h3>
+        <p>특혜/비특혜, 왜 중요한가</p>
+      </div>
+
+      <div class="day-card ai locked">
+        <div class="day-header">
+          <span class="day-num">Day 3</span>
+          <span class="badge ai">AI</span>
+        </div>
+        <h3>Tool Use / Function Calling</h3>
+        <p>외부 도구 연결 개념</p>
+      </div>
+
+      <div class="day-card trade locked">
+        <div class="day-header">
+          <span class="day-num">Day 4</span>
+          <span class="badge trade">무역</span>
+        </div>
+        <h3>FTA 기초</h3>
+        <p>한국 체결 현황, 관세 혜택</p>
+      </div>
+
+      <div class="day-card ai locked">
+        <div class="day-header">
+          <span class="day-num">Day 4</span>
+          <span class="badge ai">AI</span>
+        </div>
+        <h3>AI 에이전트란?</h3>
+        <p>자율성, 도구사용, 계획수립</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>🔥 Keep learning, keep growing</p>
+    <p>시작일: 2026-02-09 · Phase 1 진행 중</p>
+  </footer>
+
+  <script>
+    function filterDays(type) {
+      const cards = document.querySelectorAll('.day-card');
+      const tabs = document.querySelectorAll('.tab');
+      
+      tabs.forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      cards.forEach(card => {
+        if (type === 'all') {
+          card.style.display = 'block';
+        } else if (type === 'completed') {
+          card.style.display = card.classList.contains('completed') ? 'block' : 'none';
+        } else if (type === 'trade') {
+          card.style.display = card.classList.contains('trade') ? 'block' : 'none';
+        } else if (type === 'ai') {
+          card.style.display = card.classList.contains('ai') ? 'block' : 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 8 학습 브리핑 - 2026.03.10</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; line-height: 1.7; color: #333; }
+    h1 { color: #1a1a2e; border-bottom: 3px solid #4a90d9; padding-bottom: 10px; }
+    h2 { color: #16537e; margin-top: 30px; }
+    h3 { color: #2d6a4f; }
+    .highlight { background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%); padding: 2px 6px; border-radius: 3px; }
+    .box { background: #f8f9fa; border-left: 4px solid #4a90d9; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+    .box-green { border-left-color: #2d6a4f; background: #f0fff4; }
+    .box-orange { border-left-color: #e67e22; background: #fff9f0; }
+    code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+    .emoji { font-size: 1.2em; }
+    .progress { background: #e9ecef; border-radius: 10px; height: 20px; margin: 10px 0; }
+    .progress-bar { background: linear-gradient(90deg, #4a90d9, #2d6a4f); height: 100%; border-radius: 10px; text-align: center; color: white; font-size: 12px; line-height: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+    th { background: #f8f9fa; }
+  </style>
+</head>
+<body>
+  <h1>📚 Day 8 학습 브리핑</h1>
+  <p><strong>2026년 3월 10일 (화) | Week 2 시작</strong></p>
+  
+  <div class="progress">
+    <div class="progress-bar" style="width: 29%;">29% (8/28일)</div>
+  </div>
+
+  <h2>🚢 무역 도메인: 원산지 결정기준</h2>
+  
+  <div class="box">
+    <h3>왜 원산지 결정이 중요한가?</h3>
+    <p>FTA 특혜관세 적용을 위해서는 물품이 해당 FTA 협정국 원산지임을 <span class="highlight">증명</span>해야 합니다. 이를 위한 기준이 바로 <strong>원산지 결정기준</strong>입니다.</p>
+  </div>
+
+  <h3>1️⃣ 완전생산기준 (Wholly Obtained)</h3>
+  <p>한 국가에서 <strong>100% 생산/획득</strong>된 물품에 적용</p>
+  <ul>
+    <li>🌾 해당국 영토에서 재배·수확한 농산물</li>
+    <li>🐟 해당국 선박이 잡은 수산물</li>
+    <li>⛏️ 해당국 영토에서 채굴한 광물</li>
+    <li>♻️ 해당국에서 발생한 폐기물·스크랩</li>
+  </ul>
+  
+  <div class="box-green box">
+    <strong>💡 실무 포인트:</strong> 농수산물, 광물 등 1차 산품에 주로 적용. 제조업 물품은 대부분 실질변형기준 적용.
+  </div>
+
+  <h3>2️⃣ 실질변형기준 (Substantial Transformation)</h3>
+  <p>2개국 이상 재료를 사용한 경우, <strong>본질적 특성을 부여한 국가</strong>가 원산지</p>
+  
+  <table>
+    <tr>
+      <th>기준</th>
+      <th>설명</th>
+      <th>예시</th>
+    </tr>
+    <tr>
+      <td><strong>세번변경기준</strong><br>(CTC)</td>
+      <td>HS코드가 변경되면 원산지 인정</td>
+      <td>원단(52류) → 셔츠(62류)</td>
+    </tr>
+    <tr>
+      <td><strong>부가가치기준</strong><br>(RVC)</td>
+      <td>일정 비율 이상 부가가치 창출</td>
+      <td>RVC 45% 이상 달성</td>
+    </tr>
+    <tr>
+      <td><strong>가공공정기준</strong><br>(SP)</td>
+      <td>특정 공정 수행 여부</td>
+      <td>화학반응, 재단+봉제</td>
+    </tr>
+  </table>
+
+  <div class="box-orange box">
+    <strong>⚠️ 주의:</strong> FTA별로 동일 품목도 원산지 기준이 다를 수 있음! (한-미 FTA vs 한-EU FTA)
+  </div>
+
+  <hr>
+
+  <h2>🤖 AI 기술: RAG 아키텍처</h2>
+  
+  <div class="box">
+    <h3>RAG란? (Retrieval-Augmented Generation)</h3>
+    <p><span class="highlight">검색 + 생성</span>을 결합한 AI 패턴. LLM이 외부 지식을 실시간 참조하여 답변 생성.</p>
+  </div>
+
+  <h3>왜 RAG가 필요한가?</h3>
+  <ul>
+    <li>📅 <strong>최신성</strong>: LLM 학습 데이터 이후 정보 제공</li>
+    <li>🎯 <strong>정확성</strong>: 할루시네이션 감소, 출처 제시</li>
+    <li>🔒 <strong>프라이버시</strong>: 내부 문서를 LLM에 전송하지 않고 활용</li>
+    <li>💰 <strong>비용</strong>: 전체 문서 대신 관련 부분만 컨텍스트에 포함</li>
+  </ul>
+
+  <h3>기본 RAG 파이프라인</h3>
+  <div class="box-green box">
+    <code>
+    1. 문서 수집 → 2. 청킹(분할) → 3. 임베딩 생성<br>
+    4. 벡터DB 저장 → 5. 쿼리 임베딩 → 6. 유사 문서 검색<br>
+    7. 프롬프트 구성 → 8. LLM 생성 → 9. 응답 반환
+    </code>
+  </div>
+
+  <h3>핵심 구성요소</h3>
+  <table>
+    <tr>
+      <th>구성요소</th>
+      <th>역할</th>
+      <th>예시 도구</th>
+    </tr>
+    <tr>
+      <td><strong>Chunker</strong></td>
+      <td>문서를 검색 가능한 단위로 분할</td>
+      <td>RecursiveCharacterTextSplitter</td>
+    </tr>
+    <tr>
+      <td><strong>Embedder</strong></td>
+      <td>텍스트를 벡터로 변환</td>
+      <td>OpenAI ada-002, Cohere</td>
+    </tr>
+    <tr>
+      <td><strong>Vector Store</strong></td>
+      <td>벡터 저장 및 유사도 검색</td>
+      <td>Chroma, Pinecone, Weaviate</td>
+    </tr>
+    <tr>
+      <td><strong>Retriever</strong></td>
+      <td>관련 문서 검색</td>
+      <td>k-NN, 하이브리드 검색</td>
+    </tr>
+  </table>
+
+  <div class="box-orange box">
+    <strong>🎯 fect 적용:</strong> FTA 협정문, 품목별 원산지 규정(PSR), 관세법령 등을 RAG로 검색하여 원산지 판정 AI 에이전트 구현 가능!
+  </div>
+
+  <hr>
+
+  <h2>✅ 오늘의 핵심 체크리스트</h2>
+  <ul>
+    <li>☐ 완전생산기준 vs 실질변형기준 차이 이해</li>
+    <li>☐ 세번변경기준(CTC)의 의미 파악</li>
+    <li>☐ RAG가 필요한 4가지 이유 암기</li>
+    <li>☐ RAG 파이프라인 9단계 흐름 이해</li>
+  </ul>
+
+  <h2>📖 다음 학습 예고 (Day 9)</h2>
+  <div class="box">
+    <p><strong>무역:</strong> 세번변경기준 상세 - CC, CTH, CTSH 차이</p>
+    <p><strong>AI:</strong> 임베딩과 벡터DB - 유사도 검색 원리</p>
+  </div>
+
+  <hr>
+  <p style="text-align: center; color: #666; font-size: 0.9em;">
+    Generated by J.A.R.V.I.S. | Phase 1: 기초 다지기
+  </p>
+</body>
+</html>

@@ -1,0 +1,175 @@
+// 김직선 WB 전략 v3 - "더캔이지 추격기" 완전판
+// TradingView Pine Script v5
+
+//@version=5
+indicator("김직선 더캔이지추격기 v3", overlay=true, max_labels_count=100)
+
+// ===== 1. 더 (DB: 더블비 볼린저) =====
+bb1_length = input.int(20, "BB1 기간 (기본)", group="더블비")
+bb1_mult = input.float(2.0, "BB1 표준편차", group="더블비")
+bb2_length = input.int(4, "BB2 기간 (WB)", group="더블비")
+bb2_mult = input.float(4.0, "BB2 표준편차", group="더블비")
+
+// BB1: 종가 기준 (기본 볼린저)
+bb1_basis = ta.sma(close, bb1_length)
+bb1_dev = bb1_mult * ta.stdev(close, bb1_length)
+bb1_upper = bb1_basis + bb1_dev
+bb1_lower = bb1_basis - bb1_dev
+
+// BB2: 시가 기준 (WB 볼린저)
+bb2_basis = ta.sma(open, bb2_length)
+bb2_dev = bb2_mult * ta.stdev(open, bb2_length)
+bb2_upper = bb2_basis + bb2_dev
+bb2_lower = bb2_basis + bb2_dev
+
+// 더블비 시그널: 두 볼린저 겹침
+wb_buy = low <= bb1_lower and low <= bb2_lower
+wb_sell = high >= bb1_upper and high >= bb2_upper
+
+// ===== 2. 캔 (캔들 패턴) =====
+body = math.abs(close - open)
+upper_wick = high - math.max(close, open)
+lower_wick = math.min(close, open) - low
+total_range = high - low
+
+// 망치형: 아래꼬리 >= 몸통 2배
+hammer = lower_wick >= body * 2 and upper_wick < body * 0.5 and total_range > 0
+
+// 역망치형: 위꼬리 >= 몸통 2배
+inv_hammer = upper_wick >= body * 2 and lower_wick < body * 0.5 and total_range > 0
+
+// 강한 캔들: 꼬리 거의 없음
+strong_bull = close > open and (upper_wick + lower_wick) < body * 0.3
+strong_bear = close < open and (upper_wick + lower_wick) < body * 0.3
+
+// 50% 반전: 큰 하락 후 50% 이상 회복
+big_drop = close[1] < open[1] and (open[1] - close[1]) > ta.atr(14) * 1.5
+recovery_50 = big_drop and (close - low) > (high - low) * 0.5
+
+// ===== 3. 이 (이동평균선) =====
+ema20 = ta.ema(close, 20)
+ema120 = ta.ema(close, 120)
+
+above_ema20 = close > ema20
+above_ema120 = close > ema120
+ema_bullish = ema20 > ema120  // 정배열
+
+// ===== 4. 지 (지지/저항) =====
+sr_lookback = input.int(20, "S/R 탐색 기간", group="지지저항")
+
+pivot_high = ta.pivothigh(high, sr_lookback, sr_lookback)
+pivot_low = ta.pivotlow(low, sr_lookback, sr_lookback)
+
+// 최근 피봇
+var float recent_resistance = na
+var float recent_support = na
+if not na(pivot_high)
+    recent_resistance := pivot_high
+if not na(pivot_low)
+    recent_support := pivot_low
+
+near_support = not na(recent_support) and low <= recent_support * 1.003
+near_resistance = not na(recent_resistance) and high >= recent_resistance * 0.997
+
+// ===== 5. 추 (추세선) =====
+trend_length = input.int(60, "추세 판단 기간", group="추세")
+trend_ema = ta.ema(close, trend_length)
+trend_up = close > trend_ema and trend_ema > trend_ema[10]
+trend_down = close < trend_ema and trend_ema < trend_ema[10]
+
+// 추세 방향으로만 매매 원칙
+trend_aligned_long = trend_up
+trend_aligned_short = trend_down
+
+// ===== 6. 격 (이격도/다이버전스) =====
+// 이격도 = (현재가 - N일 이평) / N일 이평 * 100
+disparity = ((close - ema20) / ema20) * 100
+disparity_oversold = disparity < -3  // 과매도
+disparity_overbought = disparity > 3  // 과매수
+
+// 히든 다이버전스 (추세 지속)
+// 가격 저점 높아지는데 이격도 저점 낮아짐 = 롱 지속
+// 가격 고점 낮아지는데 이격도 고점 높아짐 = 숏 지속
+
+// ===== 7. 기 (깨기) =====
+break_lookback = input.int(20, "돌파 탐색 기간", group="돌파")
+highest_high = ta.highest(high, break_lookback)
+lowest_low = ta.lowest(low, break_lookback)
+
+breakout_up = high >= highest_high and high[1] < highest_high[1]
+breakout_down = low <= lowest_low and low[1] > lowest_low[1]
+
+// ===== 종합 시그널 =====
+// 롱 조건: 추세 상방 + (WB or 망치형 or 50%반전) + 지지 근처
+long_signal = trend_aligned_long and (wb_buy or hammer or recovery_50) and (near_support or disparity_oversold)
+
+// 숏 조건: 추세 하방 + (WB or 역망치형) + 저항 근처
+short_signal = trend_aligned_short and (wb_sell or inv_hammer) and (near_resistance or disparity_overbought)
+
+// ===== 시각화 =====
+// 볼린저 밴드
+plot(bb1_upper, "BB1 상단", color.new(color.blue, 50))
+plot(bb1_lower, "BB1 하단", color.new(color.blue, 50))
+plot(bb1_basis, "BB1 중심", color.new(color.blue, 70))
+
+plot(bb2_upper, "BB2 상단", color.new(color.orange, 50))
+plot(bb2_lower, "BB2 하단", color.new(color.orange, 50))
+
+// 이평선
+plot(ema20, "EMA 20", color.new(color.yellow, 30), 2)
+plot(ema120, "EMA 120", color.new(color.purple, 30), 2)
+plot(trend_ema, "추세 EMA", color.new(color.white, 50), 1)
+
+// 시그널 표시
+plotshape(long_signal, "롱 시그널", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.small)
+plotshape(short_signal, "숏 시그널", shape.triangledown, location.abovebar, color.new(color.red, 0), size=size.small)
+
+// 캔들 패턴 표시
+plotshape(hammer, "망치형", shape.cross, location.belowbar, color.new(color.lime, 30), size=size.tiny)
+plotshape(inv_hammer, "역망치형", shape.cross, location.abovebar, color.new(color.fuchsia, 30), size=size.tiny)
+plotshape(strong_bull, "강한 양봉", shape.diamond, location.belowbar, color.new(color.aqua, 30), size=size.tiny)
+plotshape(strong_bear, "강한 음봉", shape.diamond, location.abovebar, color.new(color.orange, 30), size=size.tiny)
+
+// 돌파 표시
+plotshape(breakout_up and trend_up, "상향 돌파", shape.arrowup, location.belowbar, color.new(color.teal, 0), size=size.normal)
+plotshape(breakout_down and trend_down, "하향 돌파", shape.arrowdown, location.abovebar, color.new(color.maroon, 0), size=size.normal)
+
+// 지지/저항 수평선
+// plot(recent_resistance, "저항", color.new(color.red, 60), style=plot.style_circles)
+// plot(recent_support, "지지", color.new(color.green, 60), style=plot.style_circles)
+
+// ===== 배경색 =====
+bgcolor(trend_up ? color.new(color.green, 95) : trend_down ? color.new(color.red, 95) : na)
+
+// ===== 알림 =====
+alertcondition(long_signal, "롱 진입", "김직선 롱 시그널")
+alertcondition(short_signal, "숏 진입", "김직선 숏 시그널")
+alertcondition(breakout_up, "상향 돌파", "고점 돌파")
+alertcondition(breakout_down, "하향 돌파", "저점 이탈")
+
+// ===== 정보 테이블 =====
+var table info = table.new(position.top_right, 2, 8, bgcolor=color.new(color.black, 80))
+if barstate.islast
+    table.cell(info, 0, 0, "추세", text_color=color.white)
+    table.cell(info, 1, 0, trend_up ? "▲ 상승" : trend_down ? "▼ 하락" : "━ 횡보", text_color=trend_up ? color.green : trend_down ? color.red : color.gray)
+    
+    table.cell(info, 0, 1, "EMA 정배열", text_color=color.white)
+    table.cell(info, 1, 1, ema_bullish ? "O" : "X", text_color=ema_bullish ? color.green : color.red)
+    
+    table.cell(info, 0, 2, "이격도", text_color=color.white)
+    table.cell(info, 1, 2, str.tostring(disparity, "#.##") + "%", text_color=disparity > 0 ? color.green : color.red)
+    
+    table.cell(info, 0, 3, "WB 롱", text_color=color.white)
+    table.cell(info, 1, 3, wb_buy ? "●" : "○", text_color=wb_buy ? color.green : color.gray)
+    
+    table.cell(info, 0, 4, "WB 숏", text_color=color.white)
+    table.cell(info, 1, 4, wb_sell ? "●" : "○", text_color=wb_sell ? color.red : color.gray)
+    
+    table.cell(info, 0, 5, "지지 근처", text_color=color.white)
+    table.cell(info, 1, 5, near_support ? "●" : "○", text_color=near_support ? color.green : color.gray)
+    
+    table.cell(info, 0, 6, "저항 근처", text_color=color.white)
+    table.cell(info, 1, 6, near_resistance ? "●" : "○", text_color=near_resistance ? color.red : color.gray)
+    
+    table.cell(info, 0, 7, "더캔이지추격기", text_color=color.yellow)
+    table.cell(info, 1, 7, "v3", text_color=color.yellow)

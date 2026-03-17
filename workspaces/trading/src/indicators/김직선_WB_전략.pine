@@ -1,0 +1,122 @@
+// 김직선 WB 5분봉 단타 전략
+// TradingView Pine Script v5
+
+//@version=5
+indicator("김직선 WB 전략", overlay=true, max_labels_count=50)
+
+// ===== 볼린저 밴드 설정 (더블 볼린저) =====
+// BB1: 기본 세팅 (20-2 종가)
+bb1_length = input.int(20, "BB1 기간", minval=1)
+bb1_mult = input.float(2.0, "BB1 표준편차", minval=0.1, step=0.1)
+bb1_src = close
+
+// BB2: 김직선 세팅 (4-4 시가)
+bb2_length = input.int(4, "BB2 기간", minval=1)
+bb2_mult = input.float(4.0, "BB2 표준편차", minval=0.1, step=0.1)
+bb2_src = open
+
+// BB1 계산
+bb1_basis = ta.sma(bb1_src, bb1_length)
+bb1_dev = bb1_mult * ta.stdev(bb1_src, bb1_length)
+bb1_upper = bb1_basis + bb1_dev
+bb1_lower = bb1_basis - bb1_dev
+
+// BB2 계산
+bb2_basis = ta.sma(bb2_src, bb2_length)
+bb2_dev = bb2_mult * ta.stdev(bb2_src, bb2_length)
+bb2_upper = bb2_basis + bb2_dev
+bb2_lower = bb2_basis - bb2_dev
+
+// ===== 캔들 패턴 감지 =====
+body = math.abs(close - open)
+upper_wick = high - math.max(close, open)
+lower_wick = math.min(close, open) - low
+total_range = high - low
+
+// 망치형 (Hammer) - 아래꼬리가 몸통의 2배 이상
+is_hammer = lower_wick >= body * 2 and upper_wick < body * 0.5 and total_range > 0
+
+// 역망치형 (Inverted Hammer) - 위꼬리가 몸통의 2배 이상
+is_inv_hammer = upper_wick >= body * 2 and lower_wick < body * 0.5 and total_range > 0
+
+// 도지형 (Doji) - 몸통이 전체 범위의 10% 미만
+is_doji = body <= total_range * 0.1 and total_range > 0
+
+// 아래꼬리 긴 도지
+is_long_lower_doji = is_doji and lower_wick > upper_wick * 1.5
+
+// 위꼬리 긴 도지
+is_long_upper_doji = is_doji and upper_wick > lower_wick * 1.5
+
+// ===== 쌍바닥/쌍봉 감지 =====
+lookback = input.int(20, "패턴 탐색 범위", minval=5, maxval=50)
+tolerance = input.float(0.3, "가격 허용 오차 %", minval=0.1, maxval=1.0)
+
+// 최근 저점 찾기
+recent_low = ta.lowest(low, lookback)
+recent_high = ta.highest(high, lookback)
+
+// 현재 가격이 최근 저점 근처인지 (허용 오차 내)
+near_recent_low = low <= recent_low * (1 + tolerance/100)
+near_recent_high = high >= recent_high * (1 - tolerance/100)
+
+// 볼린저 밴드 터치
+touch_bb_lower = low <= bb1_lower or low <= bb2_lower
+touch_bb_upper = high >= bb1_upper or high >= bb2_upper
+
+// ===== 신호 생성 =====
+// 롱 신호: 저점 근처 + BB 하단 터치 + 반전 캔들
+long_signal = near_recent_low and touch_bb_lower and (is_hammer or is_long_lower_doji)
+
+// 숏 신호: 고점 근처 + BB 상단 터치 + 반전 캔들
+short_signal = near_recent_high and touch_bb_upper and (is_inv_hammer or is_long_upper_doji)
+
+// ===== 손익 계산 =====
+rr_ratio = input.float(5.0, "손익비", minval=1.0, maxval=10.0)
+
+// 롱 진입 시
+long_entry = close
+long_stop = ta.lowest(low, 3)  // 최근 3봉 저점
+long_risk = long_entry - long_stop
+long_target = long_entry + (long_risk * rr_ratio)
+
+// 숏 진입 시
+short_entry = close
+short_stop = ta.highest(high, 3)  // 최근 3봉 고점
+short_risk = short_stop - short_entry
+short_target = short_entry - (short_risk * rr_ratio)
+
+// ===== 시각화 =====
+// 볼린저 밴드 그리기
+plot(bb1_upper, "BB1 Upper", color=color.new(color.blue, 50), linewidth=1)
+plot(bb1_lower, "BB1 Lower", color=color.new(color.blue, 50), linewidth=1)
+plot(bb2_upper, "BB2 Upper", color=color.new(color.orange, 50), linewidth=1)
+plot(bb2_lower, "BB2 Lower", color=color.new(color.orange, 50), linewidth=1)
+
+// 신호 표시
+plotshape(long_signal, "Long Signal", shape.triangleup, location.belowbar, 
+          color=color.green, size=size.small, text="L")
+plotshape(short_signal, "Short Signal", shape.triangledown, location.abovebar, 
+          color=color.red, size=size.small, text="S")
+
+// 손절/익절 레벨 (신호 발생 시)
+plot(long_signal ? long_stop : na, "Long Stop", color=color.red, style=plot.style_circles, linewidth=2)
+plot(long_signal ? long_target : na, "Long Target", color=color.green, style=plot.style_circles, linewidth=2)
+plot(short_signal ? short_stop : na, "Short Stop", color=color.red, style=plot.style_circles, linewidth=2)
+plot(short_signal ? short_target : na, "Short Target", color=color.green, style=plot.style_circles, linewidth=2)
+
+// ===== 알림 =====
+alertcondition(long_signal, "Long Entry", "김직선 롱 신호: {{ticker}} @ {{close}}")
+alertcondition(short_signal, "Short Entry", "김직선 숏 신호: {{ticker}} @ {{close}}")
+
+// ===== 정보 테이블 =====
+var table info = table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 80))
+
+if barstate.islast
+    table.cell(info, 0, 0, "김직선 WB", text_color=color.white, text_size=size.small)
+    table.cell(info, 0, 1, "BB1", text_color=color.blue, text_size=size.tiny)
+    table.cell(info, 1, 1, str.tostring(bb1_length) + "/" + str.tostring(bb1_mult), text_color=color.white, text_size=size.tiny)
+    table.cell(info, 0, 2, "BB2", text_color=color.orange, text_size=size.tiny)
+    table.cell(info, 1, 2, str.tostring(bb2_length) + "/" + str.tostring(bb2_mult), text_color=color.white, text_size=size.tiny)
+    table.cell(info, 0, 3, "손익비", text_color=color.white, text_size=size.tiny)
+    table.cell(info, 1, 3, "1:" + str.tostring(rr_ratio), text_color=color.green, text_size=size.tiny)

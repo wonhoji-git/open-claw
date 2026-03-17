@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2: HS코드 개념</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary); }
+    h2 { font-size: 1.25rem; margin: 1.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--primary); }
+    h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem; color: var(--text); }
+    .meta { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border-left: 4px solid var(--primary);
+    }
+    .card h3 { margin-top: 0; }
+    ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+    li { margin: 0.3rem 0; }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge.success { background: #dcfce7; color: var(--success); }
+    .highlight { background: #fef3c7; padding: 0.1rem 0.3rem; border-radius: 2px; }
+    @media (max-width: 480px) {
+      body { padding: 1rem; }
+      pre { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <h1>📦 Day 2: HS코드 개념</h1>
+  <p class="meta">학습일: 2026-02-10 · 소요시간: 15분 · <span class="badge success">✅ 완료</span></p>
+
+  <h2>HS코드란?</h2>
+  <div class="card">
+    <p><strong>Harmonized System</strong> - 국제 공통 상품 분류 체계</p>
+    <ul>
+      <li>전 세계 <strong>200개국 이상</strong> 사용</li>
+      <li>세계관세기구(WCO)에서 관리</li>
+      <li>6자리까지 국제 공통, 이후는 국가별 확장</li>
+    </ul>
+  </div>
+
+  <h2>HS코드 구조</h2>
+  <pre>8471.30-1000
+├─ 84     : 류 (Chapter) - 기계류
+├─ 8471   : 호 (Heading) - 컴퓨터
+├─ 8471.30: 소호 (Subheading) - 휴대용 컴퓨터
+└─ 1000   : 한국 세분류 (HSK)</pre>
+
+  <table>
+    <tr><th>단위</th><th>자릿수</th><th>범위</th><th>결정 주체</th></tr>
+    <tr><td>류 (Chapter)</td><td>2자리</td><td>01~97</td><td>국제 공통</td></tr>
+    <tr><td>호 (Heading)</td><td>4자리</td><td>국제 공통</td><td>WCO</td></tr>
+    <tr><td>소호 (Subheading)</td><td>6자리</td><td>국제 공통</td><td>WCO</td></tr>
+    <tr><td>세분류 (HSK)</td><td>10자리</td><td>한국 고유</td><td>관세청</td></tr>
+  </table>
+
+  <h2>왜 중요한가?</h2>
+  <div class="card">
+    <ul>
+      <li>📊 <strong>관세율 결정</strong> - HS코드마다 세율이 다름</li>
+      <li>🏷️ <strong>원산지 판정</strong> - 세번변경기준의 핵심</li>
+      <li>📈 <strong>수출입 통계</strong> - 무역 데이터 분류</li>
+      <li>🤝 <strong>FTA 협정세율</strong> - 특혜 관세 적용 기준</li>
+    </ul>
+  </div>
+
+  <h2>세번변경기준 미리보기</h2>
+  <div class="card">
+    <p>원산지 결정기준 중 하나. HS코드가 바뀌면 "실질적 변형"으로 인정</p>
+    <table>
+      <tr><th>기준</th><th>의미</th><th>엄격도</th></tr>
+      <tr><td>CC</td><td>류 변경 (2단위)</td><td>가장 엄격</td></tr>
+      <tr><td>CTH</td><td>호 변경 (4단위)</td><td>중간</td></tr>
+      <tr><td>CTSH</td><td>소호 변경 (6단위)</td><td>가장 완화</td></tr>
+    </table>
+  </div>
+
+  <h2>fect 프로젝트 연결</h2>
+  <div class="card">
+    <ul>
+      <li>원산지 확인 서비스에서 HS코드 입력 필수</li>
+      <li>HS코드 → PSR(품목별 원산지기준) 조회</li>
+      <li>세번변경 여부 자동 판정 로직</li>
+      <li><span class="highlight">HS코드가 틀리면 원산지 판정도 틀림</span></li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Learning Briefing - 2026.02.11</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .header .date { color: #888; font-size: 0.95rem; }
+        .track {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .track-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .track-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .track-icon.trade { background: linear-gradient(135deg, #00b894, #00cec9); }
+        .track-icon.ai { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+        .track h2 { font-size: 1.1rem; font-weight: 600; }
+        .topic-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .content { line-height: 1.8; color: #ccc; }
+        .content h3 {
+            color: #fff;
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1rem;
+        }
+        .content ul { padding-left: 1.2rem; margin: 0.5rem 0; }
+        .content li { margin: 0.4rem 0; }
+        .highlight {
+            background: rgba(255,255,255,0.08);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 3px solid #00b894;
+        }
+        .highlight.ai { border-left-color: #6c5ce7; }
+        .keyword {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #666;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Daily Learning Briefing</h1>
+            <p class="date">2026년 2월 11일 화요일 | Week 1, Day 2</p>
+        </div>
+
+        <div class="track">
+            <div class="track-header">
+                <div class="track-icon trade">🚢</div>
+                <h2>무역 도메인</h2>
+            </div>
+            <p class="topic-title">원산지 결정 기준의 이해</p>
+            <div class="content">
+                <h3>핵심 개념</h3>
+                <p>원산지(Country of Origin)는 물품이 "어느 나라에서 생산되었는가"를 결정하는 기준입니다. FTA 협정세율 적용, 수입규제, 통상정책의 핵심이 됩니다.</p>
+
+                <div class="highlight">
+                    <strong>왜 중요한가?</strong><br>
+                    fect 프로젝트에서 다루는 원산지확인서 발급의 기반이 되는 개념입니다. 원산지 결정 기준을 이해해야 AI가 자동으로 원산지를 판정하는 로직을 설계할 수 있습니다.
+                </div>
+
+                <h3>원산지 결정 기준 3가지</h3>
+                <ul>
+                    <li><strong>완전생산기준</strong>: 해당국에서 완전히 생산·획득된 물품 (농산물, 광물 등)</li>
+                    <li><strong>세번변경기준(CTC)</strong>: 원재료의 HS Code가 완제품과 다르면 원산지 인정</li>
+                    <li><strong>부가가치기준(RVC)</strong>: 해당국에서 일정 비율 이상 부가가치 창출 시 인정</li>
+                </ul>
+
+                <h3>오늘의 키워드</h3>
+                <span class="keyword">원산지증명서</span>
+                <span class="keyword">CTC (세번변경)</span>
+                <span class="keyword">RVC (부가가치)</span>
+                <span class="keyword">실질적 변형</span>
+                <span class="keyword">역내가치포함비율</span>
+            </div>
+        </div>
+
+        <div class="track">
+            <div class="track-header">
+                <div class="track-icon ai">🤖</div>
+                <h2>AI/RAG 기술</h2>
+            </div>
+            <p class="topic-title">Embedding과 Vector DB 기초</p>
+            <div class="content">
+                <h3>핵심 개념</h3>
+                <p>Embedding은 텍스트를 고차원 벡터로 변환하는 기술입니다. 의미적으로 유사한 텍스트는 벡터 공간에서 가까이 위치하게 됩니다.</p>
+
+                <div class="highlight ai">
+                    <strong>fect 프로젝트 적용점</strong><br>
+                    무역 규정, FTA 협정문, 품목분류 해설서 등을 Embedding하여 Vector DB에 저장하면, 사용자 질문과 유사한 규정을 빠르게 검색할 수 있습니다.
+                </div>
+
+                <h3>주요 구성요소</h3>
+                <ul>
+                    <li><strong>Embedding Model</strong>: text-embedding-3-small/large, BGE, E5 등</li>
+                    <li><strong>Vector DB</strong>: Pinecone, Weaviate, Qdrant, Chroma, pgvector</li>
+                    <li><strong>유사도 측정</strong>: Cosine Similarity, Euclidean Distance, Dot Product</li>
+                </ul>
+
+                <h3>오늘의 키워드</h3>
+                <span class="keyword">Dense Embedding</span>
+                <span class="keyword">Vector Store</span>
+                <span class="keyword">Cosine Similarity</span>
+                <span class="keyword">ANN (근사 최근접)</span>
+                <span class="keyword">Dimension</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            Generated by J.A.R.V.I.S. | 꾸준함이 전문가를 만듭니다
+        </div>
+    </div>
+</body>
+</html>

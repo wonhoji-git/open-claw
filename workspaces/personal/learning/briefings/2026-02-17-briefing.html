@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Briefing - 2026-02-17</title>
+  <style>
+    :root{--primary:#3b82f6;--secondary:#7c3aed;--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155;--success:#10b981}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:1.5rem;max-width:600px;margin:0 auto}
+    h1{font-size:1.4rem;color:var(--text);margin-bottom:.25rem}
+    h2{font-size:1.1rem;margin:1.25rem 0 .5rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+    .date{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+    .progress{background:var(--card);border-radius:12px;padding:1rem;margin-bottom:1.5rem}
+    .progress-bar{background:var(--border);border-radius:8px;height:8px;margin:.5rem 0;overflow:hidden}
+    .progress-fill{background:linear-gradient(90deg,var(--primary),var(--secondary));height:100%;border-radius:8px}
+    .section{background:var(--card);border-radius:12px;padding:1rem;margin:1rem 0}
+    .section-header{display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}
+    .icon{font-size:1.2rem}
+    .tag{display:inline-block;padding:.15rem .4rem;border-radius:4px;font-size:.7rem;font-weight:600}
+    .tag-trade{background:var(--primary);color:#fff}
+    .tag-ai{background:var(--secondary);color:#fff}
+    ul{margin:.5rem 0 0 1rem}
+    li{margin:.4rem 0;font-size:.95rem}
+    .highlight{color:var(--success);font-weight:600}
+    .key-point{background:#0d1117;padding:.75rem;border-radius:8px;margin:.75rem 0;font-size:.9rem;border-left:3px solid var(--primary)}
+    .key-point.ai{border-left-color:var(--secondary)}
+    .footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+  <h1>Daily Learning Briefing</h1>
+  <p class="date">2026년 2월 17일 (화) · Day 7 / 30</p>
+
+  <div class="progress">
+    <div style="display:flex;justify-content:space-between;font-size:.85rem">
+      <span>Week 2 진행률</span>
+      <span class="highlight">23%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:23%"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📦</span>
+      <span class="tag tag-trade">무역</span>
+      <strong>EPE 정산 프로세스</strong>
+    </div>
+    <ul>
+      <li><strong>EPE</strong>: 확정가격 미정 시 잠정가격 신고 → 사후 정산</li>
+      <li>정산 기한: 가격확정 후 <span class="highlight">6개월 내</span></li>
+      <li>가산세: 미신고 10%, 과소신고 10%, 부정 40%</li>
+    </ul>
+    <div class="key-point">
+      <strong>fect 적용:</strong> 가격변동 자동감지, 수정신고서 자동생성, 기한 알림
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🔍</span>
+      <span class="tag tag-ai">AI/RAG</span>
+      <strong>Query Transformation</strong>
+    </div>
+    <ul>
+      <li><strong>Query Expansion</strong>: 동의어/관련어 추가로 검색 확장</li>
+      <li><strong>HyDE</strong>: 가상 답변 생성 → 유사 문서 검색</li>
+      <li><strong>Multi-Query</strong>: 여러 관점으로 질문 생성</li>
+    </ul>
+    <div class="key-point ai">
+      <strong>fect 적용:</strong> 무역 동의어 사전, 협정별 Multi-Query 생성
+    </div>
+  </div>
+
+  <h2>내일 예정 (Day 8)</h2>
+  <div class="section">
+    <ul>
+      <li><span class="tag tag-trade">무역</span> 관세환급제도 기초</li>
+      <li><span class="tag tag-ai">AI</span> Re-ranking 기법</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    J.A.R.V.I.S. Daily Briefing · fect Project Support
+  </div>
+</body>
+</html>

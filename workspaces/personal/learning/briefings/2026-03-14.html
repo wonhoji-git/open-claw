@@ -1,0 +1,133 @@
+<article>
+<h3>Day 11 학습 브리핑</h3>
+<p><i>2026년 3월 14일 (토) | Phase 1 Week 2</i></p>
+
+<h4>📦 무역 도메인: 원산지 증명서 (C/O)</h4>
+
+<p>원산지증명서(Certificate of Origin)는 수출물품의 원산지를 증명하는 공식 서류입니다. FTA 특혜관세를 적용받으려면 반드시 필요합니다.</p>
+
+<p><b>▸ C/O의 두 가지 유형</b></p>
+
+<p>1. <b>기관발급 (Institution-issued)</b></p>
+<ul>
+<li>세관 또는 지정기관(상공회의소 등)이 발급</li>
+<li>한-아세안, 한-중 FTA 등에서 사용</li>
+<li>높은 신뢰도, 검증 절차 포함</li>
+<li>발급 수수료 및 시간 소요</li>
+</ul>
+
+<p>2. <b>자율발급 (Self-certification)</b></p>
+<ul>
+<li>수출자가 직접 원산지를 신고</li>
+<li>한-미, 한-EU FTA 등 선진국 협정에서 사용</li>
+<li>인보이스에 원산지신고문 기재 (Invoice Declaration)</li>
+<li>빠르고 편리하나, 검증 리스크 수출자 부담</li>
+</ul>
+
+<p><b>▸ 주요 FTA별 C/O 형식</b></p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr><th>FTA</th><th>발급방식</th><th>유효기간</th></tr>
+<tr><td>한-미</td><td>자율발급</td><td>4년</td></tr>
+<tr><td>한-EU</td><td>자율발급 (인증수출자)</td><td>1년</td></tr>
+<tr><td>한-중</td><td>기관발급</td><td>1년</td></tr>
+<tr><td>한-아세안</td><td>기관발급</td><td>1년</td></tr>
+<tr><td>RCEP</td><td>혼합 (선택 가능)</td><td>1년</td></tr>
+</table>
+
+<p><b>▸ 인증수출자 제도</b></p>
+<p>자율발급 FTA에서 신뢰할 수 있는 수출자로 세관에 등록하는 제도입니다.</p>
+<ul>
+<li>업체별 인증: 모든 품목에 대해 자율발급 가능</li>
+<li>품목별 인증: 특정 품목에 한해 인증</li>
+<li>한-EU FTA는 인증수출자만 자율발급 가능</li>
+</ul>
+
+<p><b>▸ C/O 기재 핵심 항목</b></p>
+<ul>
+<li>수출자/생산자/수입자 정보</li>
+<li>물품 설명, HS코드</li>
+<li>원산지결정기준 (PSR 충족 근거)</li>
+<li>FOB 가격 (부가가치기준 적용 시)</li>
+<li>원산지 국가, 서명 및 일자</li>
+</ul>
+
+<p><b>▸ fect 프로젝트 적용</b></p>
+<ul>
+<li>FTA별 C/O 양식 자동 생성</li>
+<li>원산지결정기준 충족 여부 사전 검증</li>
+<li>인증수출자 관리 기능</li>
+<li>C/O 발급 이력 및 검증 대비 문서 관리</li>
+</ul>
+
+<hr/>
+
+<h4>🤖 AI 기술: 하이브리드 검색과 리랭킹</h4>
+
+<p>RAG 시스템의 검색 품질을 높이는 두 가지 핵심 기법입니다.</p>
+
+<p><b>▸ 하이브리드 검색 (Hybrid Search)</b></p>
+<p>키워드 검색과 시맨틱 검색을 결합하여 장단점을 보완합니다.</p>
+
+<p>1. <b>키워드 검색 (BM25, TF-IDF)</b></p>
+<ul>
+<li>정확한 용어 매칭에 강함</li>
+<li>고유명사, 코드, 숫자에 효과적</li>
+<li>예: "HS코드 8471.30" → 정확히 해당 코드 검색</li>
+</ul>
+
+<p>2. <b>시맨틱 검색 (Vector Search)</b></p>
+<ul>
+<li>의미적 유사성 기반</li>
+<li>동의어, 유사 개념 포착</li>
+<li>예: "컴퓨터" 검색 → "PC", "노트북" 관련 문서도 반환</li>
+</ul>
+
+<p>3. <b>하이브리드 결합</b></p>
+<pre>final_score = α × keyword_score + (1-α) × vector_score
+# α = 0.3~0.5가 일반적</pre>
+
+<p><b>▸ 리랭킹 (Re-ranking)</b></p>
+<p>초기 검색 결과를 더 정교한 모델로 재정렬합니다.</p>
+
+<p>1. <b>Cross-Encoder 방식</b></p>
+<ul>
+<li>쿼리와 각 문서를 함께 입력하여 관련성 점수 산출</li>
+<li>Bi-Encoder(임베딩)보다 정확하나 느림</li>
+<li>모델: Cohere Rerank, BGE-reranker, ms-marco-MiniLM</li>
+</ul>
+
+<pre># 리랭킹 파이프라인
+1단계: 키워드+벡터로 Top 50 검색 (빠름)
+2단계: Cross-Encoder로 Top 50 → Top 5 리랭킹 (정확)</pre>
+
+<p>2. <b>LLM 기반 리랭킹</b></p>
+<ul>
+<li>LLM에게 관련성 순위를 직접 판단하게 함</li>
+<li>가장 정확하나 비용/지연 증가</li>
+<li>고정밀 필요 시 선택적 사용</li>
+</ul>
+
+<p><b>▸ 검색 최적화 전략</b></p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr><th>상황</th><th>권장 전략</th></tr>
+<tr><td>정확한 코드/번호 검색</td><td>키워드 가중치 높임 (α=0.7)</td></tr>
+<tr><td>개념적 질문</td><td>벡터 가중치 높임 (α=0.3)</td></tr>
+<tr><td>법률/규정 검색</td><td>리랭킹 필수</td></tr>
+<tr><td>속도 중요</td><td>하이브리드만, 리랭킹 생략</td></tr>
+</table>
+
+<p><b>▸ fect 프로젝트 적용</b></p>
+<ul>
+<li>HS코드, 조문번호 검색: BM25 가중치 높임</li>
+<li>FTA 규정 검색: 하이브리드 + Cohere Rerank</li>
+<li>PSR 조회: 품목코드 메타데이터 필터 + 벡터 검색</li>
+<li>답변 근거 인용 시 Top 3로 리랭킹하여 정확도 확보</li>
+</ul>
+
+<hr/>
+
+<p><b>📊 진행률</b>: 39% (11/28일) | Phase 1 Week 2</p>
+<p><b>내일 예고</b>: EPE 제도와 관세환급 + Agentic RAG</p>
+</article>

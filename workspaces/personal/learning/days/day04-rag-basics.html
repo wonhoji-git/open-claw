@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4 - RAG 기초 개념</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.7; background: #0f172a; color: #e2e8f0; padding: 20px; max-width: 800px; margin: 0 auto; }
+    h1 { color: #a78bfa; margin-bottom: 8px; font-size: 1.8rem; }
+    .date { color: #64748b; margin-bottom: 24px; }
+    h2 { color: #c084fc; margin: 24px 0 12px; border-left: 4px solid #c084fc; padding-left: 12px; }
+    h3 { color: #22d3ee; margin: 16px 0 8px; }
+    p { margin-bottom: 12px; }
+    .highlight { background: #1e293b; border-radius: 8px; padding: 16px; margin: 16px 0; border-left: 3px solid #a78bfa; }
+    .flow { background: #1e1e2e; border-radius: 8px; padding: 20px; margin: 16px 0; text-align: center; }
+    .flow-item { display: inline-block; background: #3b0764; padding: 10px 16px; border-radius: 6px; margin: 4px; }
+    .flow-arrow { color: #a78bfa; font-size: 1.5rem; margin: 0 8px; }
+    code { background: #334155; padding: 2px 6px; border-radius: 4px; font-family: 'Monaco', monospace; color: #4ade80; }
+    pre { background: #1e293b; padding: 16px; border-radius: 8px; overflow-x: auto; margin: 16px 0; }
+    ul, ol { margin-left: 24px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+    .comparison > div { background: #1e293b; padding: 16px; border-radius: 8px; }
+    .comparison h4 { color: #fbbf24; margin-bottom: 8px; }
+    .key-point { background: linear-gradient(135deg, #3b0764, #1e293b); border-radius: 8px; padding: 16px; margin: 16px 0; }
+    .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #334155; color: #64748b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Day 4 - RAG (Retrieval-Augmented Generation)</h1>
+  <p class="date">2026년 3월 1일 (일) | AI 기술</p>
+
+  <h2>RAG란?</h2>
+  <p><strong>RAG</strong>는 LLM의 답변 생성 전에 외부 지식을 검색하여 컨텍스트로 제공하는 기법입니다.</p>
+  
+  <div class="highlight">
+    <strong>핵심 아이디어:</strong> LLM이 모든 것을 "기억"할 필요 없이, 필요할 때 관련 정보를 "찾아서" 답변에 활용합니다.
+  </div>
+
+  <h2>RAG 처리 흐름</h2>
+  <div class="flow">
+    <span class="flow-item">사용자 질문</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-item">검색 (Retrieve)</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-item">컨텍스트 결합</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-item">LLM 생성</span>
+    <span class="flow-arrow">→</span>
+    <span class="flow-item">답변</span>
+  </div>
+
+  <h2>왜 RAG가 필요한가?</h2>
+  <div class="comparison">
+    <div>
+      <h4>순수 LLM의 한계</h4>
+      <ul>
+        <li>학습 데이터 이후 정보 모름</li>
+        <li>회사 내부 문서 접근 불가</li>
+        <li>Hallucination (환각) 위험</li>
+        <li>출처 제시 어려움</li>
+      </ul>
+    </div>
+    <div>
+      <h4>RAG의 해결</h4>
+      <ul>
+        <li>최신 정보 실시간 검색</li>
+        <li>프라이빗 데이터 활용</li>
+        <li>근거 기반 답변</li>
+        <li>출처 명시 가능</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>RAG 핵심 구성요소</h2>
+  
+  <h3>1. 문서 처리 (Indexing)</h3>
+  <pre>문서 → 청킹(Chunking) → 임베딩(Embedding) → 벡터DB 저장</pre>
+  <ul>
+    <li><strong>청킹</strong>: 긴 문서를 적절한 크기로 분할 (보통 500-1000 토큰)</li>
+    <li><strong>임베딩</strong>: 텍스트를 벡터(숫자 배열)로 변환</li>
+    <li><strong>벡터DB</strong>: Pinecone, Weaviate, Chroma 등</li>
+  </ul>
+
+  <h3>2. 검색 (Retrieval)</h3>
+  <pre>질문 임베딩 → 벡터 유사도 검색 → Top-K 문서 반환</pre>
+  <ul>
+    <li><strong>유사도 검색</strong>: 코사인 유사도, 내적 등</li>
+    <li><strong>Hybrid Search</strong>: 벡터 검색 + 키워드 검색 결합</li>
+  </ul>
+
+  <h3>3. 생성 (Generation)</h3>
+  <pre>시스템 프롬프트 + 검색된 컨텍스트 + 사용자 질문 → LLM → 답변</pre>
+
+  <h2>간단한 RAG 코드 구조</h2>
+  <pre><code>// 의사 코드
+const query = "HS Code 8517.12는 어떤 품목인가요?"
+
+// 1. 검색
+const embedding = await embed(query)
+const docs = await vectorDB.search(embedding, { topK: 3 })
+
+// 2. 프롬프트 구성
+const context = docs.map(d => d.content).join('\n')
+const prompt = `
+다음 문서를 참고하여 질문에 답하세요.
+문서: ${context}
+질문: ${query}
+`
+
+// 3. LLM 호출
+const answer = await llm.generate(prompt)</code></pre>
+
+  <h2>fect 프로젝트 적용</h2>
+  <div class="key-point">
+    <p><strong>무역 AI 에이전트에 RAG 적용 시나리오:</strong></p>
+    <ul>
+      <li>FTA 협정문, PSR 테이블을 벡터DB에 색인</li>
+      <li>HS Code 입력 시 해당 품목의 원산지 기준 자동 검색</li>
+      <li>관세법령, 고시 등 법규 문서 검색</li>
+      <li>과거 원산지 판정 사례 검색</li>
+    </ul>
+  </div>
+
+  <h2>학습 체크리스트</h2>
+  <ul>
+    <li>☑️ RAG의 기본 개념과 필요성 이해</li>
+    <li>☑️ Retrieve → Augment → Generate 흐름 파악</li>
+    <li>☑️ 청킹, 임베딩, 벡터DB 역할 이해</li>
+    <li>☐ 다음 단계: 실제 RAG 구현 실습 (LangChain/LlamaIndex)</li>
+  </ul>
+
+  <div class="footer">
+    <p>Day 4 완료 | 다음: Day 5 - 청킹 전략과 임베딩 모델 선택</p>
+  </div>
+</body>
+</html>

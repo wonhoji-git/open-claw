@@ -1,0 +1,13 @@
+{
+  "version": "v17",
+  "use_kimjikson": false,
+  "kimjikson_min_score": 4,
+  "_comment": {
+    "use_kimjikson": "김직선 캔들 분석 사용 (false로 변경 시 v16 모드)",
+    "kimjikson_min_score": "김직선 모드 최소 진입 점수 (4 권장)",
+    "version_history": {
+      "v16": "기본 KTR (더+지+추 + 캔+이+격+깨)",
+      "v17": "김직선 추가 (갭+깔끔+장대+꼬리+돌파)"
+    }
+  }
+}

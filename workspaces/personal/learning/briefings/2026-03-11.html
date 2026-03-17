@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 9 학습 브리핑 - 2026.03.11</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; line-height: 1.7; color: #333; }
+    h1 { color: #1a1a2e; border-bottom: 3px solid #4a90d9; padding-bottom: 10px; }
+    h2 { color: #16537e; margin-top: 30px; }
+    h3 { color: #2d6a4f; }
+    .highlight { background: linear-gradient(120deg, #ffeaa7 0%, #ffeaa7 100%); padding: 2px 6px; border-radius: 3px; }
+    .box { background: #f8f9fa; border-left: 4px solid #4a90d9; padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+    .box-green { border-left-color: #2d6a4f; background: #f0fff4; }
+    .box-orange { border-left-color: #e67e22; background: #fff9f0; }
+    .box-purple { border-left-color: #8e44ad; background: #faf5ff; }
+    code { background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+    .emoji { font-size: 1.2em; }
+    .progress { background: #e9ecef; border-radius: 10px; height: 20px; margin: 10px 0; }
+    .progress-bar { background: linear-gradient(90deg, #4a90d9, #2d6a4f); height: 100%; border-radius: 10px; text-align: center; color: white; font-size: 12px; line-height: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #dee2e6; padding: 10px; text-align: left; }
+    th { background: #f8f9fa; }
+    .formula { background: #f0f7ff; padding: 15px; border-radius: 8px; font-family: monospace; text-align: center; margin: 15px 0; }
+  </style>
+</head>
+<body>
+  <h1>📚 Day 9 학습 브리핑</h1>
+  <p><strong>2026년 3월 11일 (수) | Week 2</strong></p>
+  
+  <div class="progress">
+    <div class="progress-bar" style="width: 32%;">32% (9/28일)</div>
+  </div>
+
+  <h2>🚢 무역 도메인: 세번변경기준 (CTC)</h2>
+  
+  <div class="box">
+    <h3>세번변경기준이란?</h3>
+    <p><span class="highlight">Change in Tariff Classification (CTC)</span> - 비원산지 재료의 HS코드가 완제품의 HS코드와 다르면 실질적 변형이 일어난 것으로 인정하는 기준입니다.</p>
+  </div>
+
+  <h3>CTC의 3가지 유형</h3>
+  
+  <table>
+    <tr>
+      <th>유형</th>
+      <th>풀네임</th>
+      <th>변경 수준</th>
+      <th>엄격도</th>
+    </tr>
+    <tr>
+      <td><strong>CC</strong></td>
+      <td>Change of Chapter</td>
+      <td>류(2단위) 변경</td>
+      <td>🔴 가장 엄격</td>
+    </tr>
+    <tr>
+      <td><strong>CTH</strong></td>
+      <td>Change of Tariff Heading</td>
+      <td>호(4단위) 변경</td>
+      <td>🟡 중간</td>
+    </tr>
+    <tr>
+      <td><strong>CTSH</strong></td>
+      <td>Change of Tariff Subheading</td>
+      <td>소호(6단위) 변경</td>
+      <td>🟢 가장 완화</td>
+    </tr>
+  </table>
+
+  <h3>HS코드 구조 복습</h3>
+  <div class="formula">
+    <strong>6203.42</strong><br>
+    62(류/Chapter) + 03(호/Heading) + 42(소호/Subheading)
+  </div>
+
+  <h3>실제 적용 예시</h3>
+  
+  <div class="box-green box">
+    <strong>예시: 면 바지 (HS 6203.42)</strong>
+    <ul>
+      <li><strong>CC 적용 시:</strong> 원단이 52류(면직물)면 → 62류(의류)로 류 변경 ✅ 충족</li>
+      <li><strong>CTH 적용 시:</strong> 6203호 완제품에 6201호 재료 사용 ✅ 충족</li>
+      <li><strong>CTSH 적용 시:</strong> 6203.42에 6203.41 재료 사용 ✅ 충족</li>
+    </ul>
+  </div>
+
+  <div class="box-orange box">
+    <strong>⚠️ 주의사항:</strong>
+    <ul>
+      <li><strong>예외 규정:</strong> "XX류에서 변경, 단 YY호 제외" 같은 예외 조항 확인 필수</li>
+      <li><strong>FTA별 차이:</strong> 동일 품목도 FTA마다 다른 CTC 기준 적용</li>
+      <li><strong>보충 기준:</strong> CTC + RVC 동시 충족 요구하는 경우도 있음</li>
+    </ul>
+  </div>
+
+  <h3>fect 실무 적용</h3>
+  <div class="box-purple box">
+    <strong>💡 AI 에이전트 설계 시:</strong>
+    <ul>
+      <li>품목의 HS코드와 모든 재료의 HS코드를 입력받아 CTC 충족 여부 자동 판정</li>
+      <li>해당 FTA의 PSR(품목별 원산지 규정) 조회 → CTC 유형 확인</li>
+      <li>예외 조항까지 파싱하여 정확한 판정 필요</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <h2>🤖 AI 기술: 임베딩과 벡터DB</h2>
+  
+  <div class="box">
+    <h3>임베딩(Embedding)이란?</h3>
+    <p>텍스트를 <span class="highlight">고차원 벡터(숫자 배열)</span>로 변환하여 의미적 유사성을 계산 가능하게 만드는 기술입니다.</p>
+  </div>
+
+  <h3>왜 벡터로 변환하나?</h3>
+  <ul>
+    <li>📊 <strong>수학적 연산 가능:</strong> 유사도 계산, 클러스터링, 분류</li>
+    <li>🎯 <strong>의미 보존:</strong> "강아지"와 "개"가 비슷한 벡터로 표현됨</li>
+    <li>⚡ <strong>빠른 검색:</strong> 키워드 매칭 대신 의미 기반 검색</li>
+  </ul>
+
+  <h3>벡터 유사도 계산</h3>
+  <div class="formula">
+    <strong>코사인 유사도 (Cosine Similarity)</strong><br>
+    similarity = cos(θ) = (A · B) / (||A|| × ||B||)<br><br>
+    <small>값 범위: -1 ~ 1 (1에 가까울수록 유사)</small>
+  </div>
+
+  <h3>주요 임베딩 모델</h3>
+  <table>
+    <tr>
+      <th>모델</th>
+      <th>차원</th>
+      <th>특징</th>
+    </tr>
+    <tr>
+      <td>OpenAI text-embedding-3-small</td>
+      <td>1536</td>
+      <td>비용 효율적, 범용</td>
+    </tr>
+    <tr>
+      <td>OpenAI text-embedding-3-large</td>
+      <td>3072</td>
+      <td>고성능, 비용 높음</td>
+    </tr>
+    <tr>
+      <td>Cohere embed-v3</td>
+      <td>1024</td>
+      <td>다국어 강점</td>
+    </tr>
+    <tr>
+      <td>BGE-M3</td>
+      <td>1024</td>
+      <td>오픈소스, 다국어</td>
+    </tr>
+  </table>
+
+  <h3>벡터DB (Vector Database)</h3>
+  <p>벡터를 저장하고 <strong>유사한 벡터를 빠르게 검색</strong>하는 특화 데이터베이스</p>
+  
+  <table>
+    <tr>
+      <th>벡터DB</th>
+      <th>특징</th>
+      <th>적합한 경우</th>
+    </tr>
+    <tr>
+      <td><strong>Chroma</strong></td>
+      <td>경량, 로컬 실행, Python 친화</td>
+      <td>프로토타입, 소규모</td>
+    </tr>
+    <tr>
+      <td><strong>Pinecone</strong></td>
+      <td>관리형 서비스, 확장성</td>
+      <td>프로덕션, 대규모</td>
+    </tr>
+    <tr>
+      <td><strong>Weaviate</strong></td>
+      <td>하이브리드 검색, GraphQL</td>
+      <td>복잡한 쿼리 필요 시</td>
+    </tr>
+    <tr>
+      <td><strong>Qdrant</strong></td>
+      <td>Rust 기반, 고성능</td>
+      <td>성능 중시</td>
+    </tr>
+  </table>
+
+  <h3>RAG에서의 검색 흐름</h3>
+  <div class="box-green box">
+    <code>
+    1. 사용자 쿼리 → 임베딩 벡터로 변환<br>
+    2. 벡터DB에서 유사도 높은 문서 청크 k개 검색<br>
+    3. 검색된 청크를 컨텍스트로 LLM에 전달<br>
+    4. LLM이 컨텍스트 기반 답변 생성
+    </code>
+  </div>
+
+  <div class="box-orange box">
+    <strong>🎯 fect 적용:</strong>
+    <ul>
+      <li>FTA 협정문, PSR 규정을 청킹 후 임베딩</li>
+      <li>사용자 질문 "한-미 FTA에서 섬유 원산지 기준은?" → 관련 조문 검색</li>
+      <li>한국어 특화 임베딩 모델 선택 중요 (BGE-M3, multilingual-e5)</li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <h2>🔗 오늘의 연결고리</h2>
+  <div class="box-purple box">
+    <p><strong>무역 + AI 통합 관점:</strong></p>
+    <p>세번변경기준(CTC) 판정을 위해서는 해당 FTA의 PSR 규정 텍스트에서 "CC", "CTH", "CTSH", 예외 조항 등을 정확히 추출해야 합니다. 이때 RAG 기반으로 PSR 문서를 검색하고, 임베딩 유사도로 관련 조문을 찾은 후, LLM이 해석하는 구조가 효과적입니다.</p>
+  </div>
+
+  <hr>
+
+  <h2>✅ 오늘의 핵심 체크리스트</h2>
+  <ul>
+    <li>☐ CC, CTH, CTSH의 차이 (류/호/소호 변경)</li>
+    <li>☐ HS코드 6단위 구조 이해</li>
+    <li>☐ 임베딩이 필요한 이유 3가지</li>
+    <li>☐ 코사인 유사도 개념</li>
+    <li>☐ Chroma vs Pinecone 사용 시점</li>
+  </ul>
+
+  <h2>📖 다음 학습 예고 (Day 10)</h2>
+  <div class="box">
+    <p><strong>무역:</strong> 부가가치기준 (RVC, MC) - 원가 계산으로 원산지 판정</p>
+    <p><strong>AI:</strong> 청킹 전략 - 문서 분할, 오버랩, 메타데이터 활용</p>
+  </div>
+
+  <hr>
+  <p style="text-align: center; color: #666; font-size: 0.9em;">
+    Generated by J.A.R.V.I.S. | Phase 1: 기초 다지기 | Week 2
+  </p>
+</body>
+</html>

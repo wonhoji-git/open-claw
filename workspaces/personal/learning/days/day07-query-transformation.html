@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 7: Query Transformation</title>
+  <style>
+    :root{--primary:#7c3aed;--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--border:#334155}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;padding:1.5rem;max-width:600px;margin:0 auto}
+    h1{font-size:1.5rem;color:var(--primary);margin-bottom:.5rem}
+    h2{font-size:1.1rem;margin:1.5rem 0 .75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+    .meta{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem}
+    .card{background:var(--card);border-radius:12px;padding:1rem;margin:1rem 0;border-left:3px solid var(--primary)}
+    table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem}
+    th,td{padding:.6rem;text-align:left;border-bottom:1px solid var(--border)}
+    th{color:var(--primary);font-weight:600}
+    ul{margin:.5rem 0 .5rem 1.2rem}
+    li{margin:.3rem 0}
+    pre{background:#0d1117;padding:.75rem;border-radius:8px;overflow-x:auto;font-size:.85rem;margin:1rem 0}
+    code{color:#a5f3fc}
+    .tag{display:inline-block;background:var(--primary);color:#fff;padding:.2rem .5rem;border-radius:4px;font-size:.75rem;margin-right:.3rem}
+  </style>
+</head>
+<body>
+  <h1>🔍 Day 7: Query Transformation</h1>
+  <p class="meta">Week 2 · 2026-02-17 · <span class="tag">AI/RAG</span></p>
+
+  <h2>Query Transformation이란?</h2>
+  <div class="card">
+    <p>사용자의 <strong>자연어 질문</strong>을 검색에 최적화된 형태로 변환</p>
+    <p style="margin-top:.5rem;color:var(--muted)">→ 검색 품질 향상, 관련 문서 더 잘 찾음</p>
+  </div>
+
+  <h2>주요 기법</h2>
+  <table>
+    <tr><th>기법</th><th>설명</th></tr>
+    <tr><td>Query Expansion</td><td>동의어/관련어 추가</td></tr>
+    <tr><td>HyDE</td><td>가상 답변 생성 → 유사 문서 검색</td></tr>
+    <tr><td>Step-back</td><td>구체적 질문 → 일반화</td></tr>
+    <tr><td>Multi-Query</td><td>여러 관점의 질문 생성</td></tr>
+  </table>
+
+  <h2>예시: Query Expansion</h2>
+  <pre><code>원본: "FTA 원산지"
+확장: "FTA OR 자유무역협정 OR 
+       Free Trade Agreement" 
+      AND "원산지 OR origin"</code></pre>
+
+  <h2>예시: HyDE</h2>
+  <pre><code>질문: "한-미 FTA 섬유 원산지 기준?"
+
+가상답변 생성:
+"한-미 FTA에서 섬유류는 Yarn-Forward 
+규정을 적용하며, 원사 단계부터 
+역내에서 생산되어야 합니다..."
+
+→ 이 가상답변과 유사한 실제 문서 검색</code></pre>
+
+  <h2>fect 프로젝트 적용</h2>
+  <div class="card">
+    <ul>
+      <li><strong>무역 동의어 사전</strong>: HS코드/품목명/영문명 매핑</li>
+      <li><strong>HyDE</strong>: 규정 질의 → 가상 해석 → 실제 조문 검색</li>
+      <li><strong>Multi-Query</strong>: 협정별로 다른 관점 질의 생성</li>
+    </ul>
+  </div>
+</body>
+</html>

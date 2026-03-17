@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5 - 청킹 전략과 임베딩 모델</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #e4e4e4; min-height: 100vh; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #ba68c8; margin-bottom: 10px; font-size: 1.8rem; }
+        .subtitle { color: #81c784; margin-bottom: 30px; font-size: 1rem; }
+        .card { background: rgba(255,255,255,0.05); border-radius: 12px; padding: 20px; margin-bottom: 20px; border-left: 4px solid #ba68c8; }
+        .card h2 { color: #ffd54f; margin-bottom: 15px; font-size: 1.2rem; }
+        .card h3 { color: #81c784; margin: 15px 0 10px; font-size: 1rem; }
+        .card p, .card li { line-height: 1.7; margin-bottom: 8px; }
+        .card ul { padding-left: 20px; }
+        .highlight { background: rgba(186, 104, 200, 0.2); padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .code-block { background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; font-size: 0.9rem; overflow-x: auto; }
+        code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0; }
+        .comparison > div { background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; }
+        .tag { display: inline-block; background: #ba68c8; color: #1a1a2e; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; margin-right: 5px; }
+        .model-table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .model-table th, .model-table td { padding: 10px; border: 1px solid rgba(255,255,255,0.1); text-align: left; }
+        .model-table th { background: rgba(186, 104, 200, 0.2); color: #ba68c8; }
+        @media (max-width: 600px) { .comparison { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Day 5: 청킹 전략과 임베딩 모델</h1>
+        <p class="subtitle">AI/RAG | Chunking & Embedding Models</p>
+
+        <div class="card">
+            <h2>청킹(Chunking)이란?</h2>
+            <p>문서를 벡터 DB에 저장하기 전, 적절한 크기의 조각(chunk)으로 나누는 과정입니다. RAG 시스템의 검색 품질에 직접적인 영향을 미치는 핵심 단계입니다.</p>
+            <div class="highlight">
+                <p><strong>핵심 원칙:</strong> 청크는 의미적으로 완결된 단위여야 합니다. 문장 중간에서 잘리면 검색 품질이 떨어집니다.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>청킹 전략 비교</h2>
+            
+            <h3>1. 고정 크기 청킹 (Fixed-size)</h3>
+            <p>일정한 문자/토큰 수로 분할. 구현이 간단하지만 의미 단위가 깨질 수 있음.</p>
+            <div class="code-block">
+chunk_size = 512  # 토큰
+overlap = 50      # 겹침으로 문맥 유지
+            </div>
+
+            <h3>2. 의미 기반 청킹 (Semantic)</h3>
+            <p>문단, 섹션, 문장 경계를 기준으로 분할. 의미 보존이 좋지만 크기가 불균일.</p>
+            <div class="code-block">
+# 마크다운 헤더 기준 분할
+splitter = MarkdownHeaderTextSplitter(
+    headers_to_split_on=[("#", "h1"), ("##", "h2")]
+)
+            </div>
+
+            <h3>3. 재귀적 청킹 (Recursive)</h3>
+            <p>여러 구분자를 순차적으로 시도. LangChain의 기본 방식.</p>
+            <div class="code-block">
+separators = ["\n\n", "\n", ".", " "]
+# 큰 단위부터 시도, 안되면 작은 단위로
+            </div>
+
+            <div class="comparison">
+                <div>
+                    <h3 style="color: #4fc3f7;">장문 문서</h3>
+                    <p>의미 기반 or 재귀적 청킹 추천. chunk_size 1000-2000 토큰</p>
+                </div>
+                <div>
+                    <h3 style="color: #81c784;">Q&A / FAQ</h3>
+                    <p>질문-답변 쌍 단위로 청킹. 작은 chunk_size (256-512)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>임베딩 모델이란?</h2>
+            <p>텍스트를 고차원 벡터(숫자 배열)로 변환하는 모델입니다. 의미가 유사한 텍스트는 벡터 공간에서 가까운 위치에 배치됩니다.</p>
+            <div class="highlight">
+                <p><strong>활용:</strong> 사용자 질문을 임베딩 → 벡터 DB에서 유사한 청크 검색 → LLM에 컨텍스트로 제공</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>주요 임베딩 모델 비교</h2>
+            <table class="model-table">
+                <tr>
+                    <th>모델</th>
+                    <th>차원</th>
+                    <th>특징</th>
+                    <th>비용</th>
+                </tr>
+                <tr>
+                    <td>OpenAI text-embedding-3-small</td>
+                    <td>1536</td>
+                    <td>범용, 빠름</td>
+                    <td>$0.02/1M tokens</td>
+                </tr>
+                <tr>
+                    <td>OpenAI text-embedding-3-large</td>
+                    <td>3072</td>
+                    <td>고품질</td>
+                    <td>$0.13/1M tokens</td>
+                </tr>
+                <tr>
+                    <td>Cohere embed-v3</td>
+                    <td>1024</td>
+                    <td>다국어 우수</td>
+                    <td>무료 티어 있음</td>
+                </tr>
+                <tr>
+                    <td>sentence-transformers (로컬)</td>
+                    <td>384-768</td>
+                    <td>무료, 프라이버시</td>
+                    <td>무료</td>
+                </tr>
+            </table>
+            <div class="highlight">
+                <p><strong>한국어 팁:</strong> 다국어 지원 모델 선택 중요. OpenAI 3세대, Cohere v3가 한국어 성능 양호.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>실무 권장 설정</h2>
+            <div class="code-block">
+# 무역 문서용 권장 설정
+chunk_size: 800-1200 tokens
+chunk_overlap: 100-200 tokens
+chunking_method: "recursive" or "markdown_header"
+embedding_model: "text-embedding-3-small"  # 비용 효율
+
+# 검색 시
+top_k: 3-5  # 상위 몇 개 청크 가져올지
+similarity_threshold: 0.7  # 유사도 컷오프
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>fect 프로젝트 연관성</h2>
+            <ul>
+                <li><strong>FTA 협정문:</strong> 의미 기반 청킹 (조항 단위)</li>
+                <li><strong>HS Code 해설서:</strong> 계층적 청킹 (류 > 호 > 소호)</li>
+                <li><strong>원산지 규정:</strong> PSR 테이블은 구조화 데이터로 별도 처리</li>
+                <li><strong>임베딩 선택:</strong> 한국어 법률/무역 용어 → 다국어 모델 필수</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>핵심 요약</h2>
+            <ul>
+                <li><span class="tag">청킹</span> 의미 단위 보존이 핵심</li>
+                <li><span class="tag">고정크기</span> 간단하지만 문맥 손실</li>
+                <li><span class="tag">재귀적</span> LangChain 기본, 범용적</li>
+                <li><span class="tag">임베딩</span> 텍스트 → 벡터 변환</li>
+                <li><span class="tag">모델선택</span> 한국어는 다국어 모델 필수</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>매매일지 - 2026-02-10</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; padding: 20px; }
+        h1 { text-align: center; margin-bottom: 30px; color: #00d4ff; }
+        h2 { margin: 30px 0 15px; color: #00d4ff; border-bottom: 2px solid #00d4ff; padding-bottom: 5px; }
+        h4 { color: #888; margin-bottom: 10px; }
+        
+        .summary-box { background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-top: 15px; }
+        .stat { text-align: center; padding: 15px; background: #1a1a2e; border-radius: 8px; }
+        .stat-value { font-size: 24px; font-weight: bold; }
+        .stat-label { color: #888; font-size: 12px; margin-top: 5px; }
+        
+        .trade-card { background: #16213e; border-radius: 10px; margin-bottom: 20px; overflow: hidden; }
+        .trade-header { display: flex; align-items: center; gap: 15px; padding: 15px 20px; background: #0f3460; }
+        .trade-num { color: #888; }
+        .trade-symbol { font-weight: bold; font-size: 18px; }
+        .trade-direction { padding: 3px 10px; border-radius: 4px; font-size: 12px; }
+        .trade-pnl { margin-left: auto; font-size: 20px; font-weight: bold; }
+        .trade-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .trade-section table { width: 100%; }
+        .trade-section td { padding: 5px 0; }
+        .trade-section td:first-child { color: #888; }
+        
+        .data-table { width: 100%; border-collapse: collapse; background: #16213e; border-radius: 10px; overflow: hidden; }
+        .data-table th, .data-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #2a2a4a; }
+        .data-table th { background: #0f3460; }
+        
+        .win { color: #00ff88; }
+        .lose { color: #ff4757; }
+        
+        .footer { text-align: center; color: #666; margin-top: 40px; padding: 20px; }
+    </style>
+</head>
+<body>
+<h1>매매일지 - 2026-02-10</h1>
+
+        <div class="summary-box">
+            <h2>📊 일일 요약</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">총 거래</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value win">0</div>
+                    <div class="stat-label">익절</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value lose">4</div>
+                    <div class="stat-label">손절</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value lose">$-70.70</div>
+                    <div class="stat-label">총 손익</div>
+                </div>
+            </div>
+        </div>
+        <h2>📝 거래 상세</h2>
+                <div class="trade-card">
+                    <div class="trade-header">
+                        <span class="trade-num">#1</span>
+                        <span class="trade-symbol">XAUUSD</span>
+                        <span class="trade-direction">🟢 LONG</span>
+                        <span class="trade-pnl lose">$-39.14</span>
+                    </div>
+                    
+                    <div class="trade-body">
+                        <div class="trade-section">
+                            <h4>진입 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T09:51:46.146222</td></tr>
+                                <tr><td>세션</td><td>EUROPE</td></tr>
+                                <tr><td>진입가</td><td>5047.30</td></tr>
+                                <tr><td>랏수</td><td>0.19</td></tr>
+                                <tr><td>레벨</td><td>1/1</td></tr>
+                                <tr><td>손절가</td><td>5038.57</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>진입 근거</h4>
+                            <table>
+                                <tr><td>시그널 점수</td><td><strong>4/7</strong></td></tr>
+                                <tr><td>추세</td><td>long (H1)</td></tr>
+                                <tr><td>진입 TF</td><td>M5</td></tr>
+                                <tr><td>충족 조건</td><td>-</td></tr>
+                                
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>청산 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T09:54:46.819061</td></tr>
+                                <tr><td>청산가</td><td>5045.24</td></tr>
+                                <tr><td>청산 사유</td><td><strong>트레일링 스탑</strong></td></tr>
+                                <tr><td>손익</td><td class="lose">$-39.14 (-0.43%)</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trade-card">
+                    <div class="trade-header">
+                        <span class="trade-num">#2</span>
+                        <span class="trade-symbol">NAS100</span>
+                        <span class="trade-direction">🟢 LONG</span>
+                        <span class="trade-pnl lose">$-11.26</span>
+                    </div>
+                    
+                    <div class="trade-body">
+                        <div class="trade-section">
+                            <h4>진입 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T11:03:01.542432</td></tr>
+                                <tr><td>세션</td><td>EUROPE</td></tr>
+                                <tr><td>진입가</td><td>25278.06</td></tr>
+                                <tr><td>랏수</td><td>8.73</td></tr>
+                                <tr><td>레벨</td><td>1/1</td></tr>
+                                <tr><td>손절가</td><td>25248.15</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>진입 근거</h4>
+                            <table>
+                                <tr><td>시그널 점수</td><td><strong>4/7</strong></td></tr>
+                                <tr><td>추세</td><td>long (H1)</td></tr>
+                                <tr><td>진입 TF</td><td>M15</td></tr>
+                                <tr><td>충족 조건</td><td>-</td></tr>
+                                
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>청산 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T11:05:02.031535</td></tr>
+                                <tr><td>청산가</td><td>25276.77</td></tr>
+                                <tr><td>청산 사유</td><td><strong>트레일링 스탑</strong></td></tr>
+                                <tr><td>손익</td><td class="lose">$-11.26 (-0.12%)</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trade-card">
+                    <div class="trade-header">
+                        <span class="trade-num">#3</span>
+                        <span class="trade-symbol">BTCUSD</span>
+                        <span class="trade-direction">🔴 SHORT</span>
+                        <span class="trade-pnl lose">$-6.69</span>
+                    </div>
+                    
+                    <div class="trade-body">
+                        <div class="trade-section">
+                            <h4>진입 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T16:09:01.681833</td></tr>
+                                <tr><td>세션</td><td>EUROPE</td></tr>
+                                <tr><td>진입가</td><td>69086.98</td></tr>
+                                <tr><td>랏수</td><td>2.01</td></tr>
+                                <tr><td>레벨</td><td>1/1</td></tr>
+                                <tr><td>손절가</td><td>69199.65</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>진입 근거</h4>
+                            <table>
+                                <tr><td>시그널 점수</td><td><strong>4/7</strong></td></tr>
+                                <tr><td>추세</td><td>short (H1)</td></tr>
+                                <tr><td>진입 TF</td><td>M1</td></tr>
+                                <tr><td>충족 조건</td><td>-</td></tr>
+                                
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>청산 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T16:11:01.987725</td></tr>
+                                <tr><td>청산가</td><td>69090.31</td></tr>
+                                <tr><td>청산 사유</td><td><strong>트레일링 스탑</strong></td></tr>
+                                <tr><td>손익</td><td class="lose">$-6.69 (-0.07%)</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trade-card">
+                    <div class="trade-header">
+                        <span class="trade-num">#4</span>
+                        <span class="trade-symbol">NAS100</span>
+                        <span class="trade-direction">🟢 LONG</span>
+                        <span class="trade-pnl lose">$-13.61</span>
+                    </div>
+                    
+                    <div class="trade-body">
+                        <div class="trade-section">
+                            <h4>진입 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T16:09:01.266695</td></tr>
+                                <tr><td>세션</td><td>EUROPE</td></tr>
+                                <tr><td>진입가</td><td>25309.82</td></tr>
+                                <tr><td>랏수</td><td>3.36</td></tr>
+                                <tr><td>레벨</td><td>1/1</td></tr>
+                                <tr><td>손절가</td><td>25270.82</td></tr>
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>진입 근거</h4>
+                            <table>
+                                <tr><td>시그널 점수</td><td><strong>4/7</strong></td></tr>
+                                <tr><td>추세</td><td>long (H1)</td></tr>
+                                <tr><td>진입 TF</td><td>M5</td></tr>
+                                <tr><td>충족 조건</td><td>-</td></tr>
+                                
+                            </table>
+                        </div>
+                        
+                        <div class="trade-section">
+                            <h4>청산 정보</h4>
+                            <table>
+                                <tr><td>시간</td><td>2026-02-10T16:20:02.780343</td></tr>
+                                <tr><td>청산가</td><td>25305.77</td></tr>
+                                <tr><td>청산 사유</td><td><strong>트레일링 스탑</strong></td></tr>
+                                <tr><td>손익</td><td class="lose">$-13.61 (-0.15%)</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+<div class="footer">
+    Generated by 김직선 KTR Bot v2.0 | 2026-02-11 06:00:45
+</div>
+</body>
+</html>
